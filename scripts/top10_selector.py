@@ -466,7 +466,7 @@ def send_telegram(text: str) -> bool:
 
 def main() -> int:
     ap = argparse.ArgumentParser(description="Top10 选股流水线")
-    ap.add_argument("--pool-query", default=os.getenv("POOL_QUERY", DEFAULT_POOL_QUERY))
+    ap.add_argument("--pool-query", default=(os.getenv("POOL_QUERY", "").strip() or DEFAULT_POOL_QUERY))
     ap.add_argument("--top-n", type=int, default=int(os.getenv("TOP_N", "10")))
     ap.add_argument("--shortlist", type=int, default=int(os.getenv("SHORTLIST_SIZE", "24")))
     ap.add_argument("--watchlist-csv", default=os.getenv("WATCHLIST_CSV", ""))
