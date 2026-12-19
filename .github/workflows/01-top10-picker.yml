@@ -79,56 +79,28 @@ jobs:
             data/top10_codes.txt
           retention-days: 30
 
-      - name: 写入 STOCK_LIST 变量（供深度分析使用）
-        env:
-          GH_TOKEN: ${{ github.token }}
-        run: |
-          set -e
-          CODES=$(cat data/top10_codes.txt)
-          echo "更新 STOCK_LIST = $CODES"
-          # 仓库级 Variable（优先）；Environment variable 同名时会覆盖，故两处都写
-          if curl -sS -X PATCH \
-            -H "Authorization: token $GH_TOKEN" \
-            -H "Accept: application/vnd.github+json" \
-            "https://api.github.com/repos/${GITHUB_REPOSITORY}/actions/variables/STOCK_LIST" \
-            -d "{\"name\":\"STOCK_LIST\",\"value\":\"$CODES\"}" \
-            -o /tmp/var_resp.json -w "%{http_code}" | grep -q '^200$'; then
-            echo "仓库变量 STOCK_LIST 已更新"
-          else
-            echo "仓库变量更新失败，尝试创建"
-            curl -sS -X POST \
-              -H "Authorization: token $GH_TOKEN" \
-              -H "Accept: application/vnd.github+json" \
-              "https://api.github.com/repos/${GITHUB_REPOSITORY}/actions/variables" \
-              -d "{\"name\":\"STOCK_LIST\",\"value\":\"$CODES\"}" || true
-          fi
-          # Environment STOCK_LIST 中的同名变量（主分析 workflow 实际注入源）
-          if curl -sS -X PATCH \
-            -H "Authorization: token $GH_TOKEN" \
-            -H "Accept: application/vnd.github+json" \
-            "https://api.github.com/repos/${GITHUB_REPOSITORY}/environments/STOCK_LIST/variables/STOCK_LIST" \
-            -d "{\"value\":\"$CODES\"}" \
-            -o /tmp/envvar_resp.json -w "%{http_code}" | grep -q '^200$'; then
-            echo "Environment 变量 STOCK_LIST 已更新"
-          else
-            echo "Environment 变量更新失败，尝试创建"
-            curl -sS -X POST \
-              -H "Authorization: token $GH_TOKEN" \
-              -H "Accept: application/vnd.github+json" \
-              "https://api.github.com/repos/${GITHUB_REPOSITORY}/environments/STOCK_LIST/variables" \
-              -d "{\"name\":\"STOCK_LIST\",\"value\":\"$CODES\"}" || true
-          fi
-
-      - name: 触发深度分析
+      - name: 触发深度分析（携带 Top10 代码）
         if: ${{ github.event_name == 'schedule' || inputs.trigger_analysis }}
         env:
           GH_TOKEN: ${{ github.token }}
         run: |
           set -e
-          echo "触发 00-daily-analysis.yml"
-          curl -sS -X POST \
-            -H "Authorization: token $GH_TOKEN" \
-            -H "Accept: application/vnd.github+json" \
-            "https://api.github.com/repos/${GITHUB_REPOSITORY}/actions/workflows/00-daily-analysis.yml/dispatches" \
-            -d '{"ref":"main","inputs":{"mode":"full","force_run":true}}'
+          export CODES=$(tr -d '\n\r' < data/top10_codes.txt)
+          echo "触发深度分析，STOCK_LIST=$CODES"
+          python -c "
+          import json, os, urllib.request
+          codes = os.environ['CODES']
+          body = json.dumps({'ref':'main','inputs':{
+              'mode':'full','force_run':True,'stock_list':codes
+          }}).encode()
+          req = urllib.request.Request(
+              f\"https://api.github.com/repos/{os.environ['GITHUB_REPOSITORY']}/actions/workflows/00-daily-analysis.yml/dispatches\",
+              data=body, method='POST',
+              headers={'Authorization':f\"token {os.environ['GH_TOKEN']}\",
+                       'Accept':'application/vnd.github+json',
+                       'Content-Type':'application/json',
+                       'User-Agent':'top10-picker'})
+          with urllib.request.urlopen(req, timeout=30) as r:
+              print('dispatch HTTP', r.status)
+          "
           echo "已触发深度分析"
