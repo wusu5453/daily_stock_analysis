@@ -1,0 +1,134 @@
+name: Top10 选股流水线
+
+on:
+  # 每个交易日北京时间 17:00 生成次日候选 Top10（UTC 09:00）
+  schedule:
+    - cron: '0 9 * * 1-5'
+  workflow_dispatch:
+    inputs:
+      pool_query:
+        description: '选股条件（留空用默认）'
+        required: false
+        default: ''
+      top_n:
+        description: '选出数量'
+        required: false
+        default: '10'
+      trigger_analysis:
+        description: '选完立即触发深度分析'
+        required: false
+        default: true
+        type: boolean
+
+permissions:
+  contents: read
+  actions: write
+
+concurrency:
+  group: top10-picker
+  cancel-in-progress: false
+
+jobs:
+  pick:
+    runs-on: ubuntu-latest
+    timeout-minutes: 20
+    steps:
+      - name: 检出代码
+        uses: actions/checkout@v5
+
+      - name: 设置 Python
+        uses: actions/setup-python@v6
+        with:
+          python-version: '3.11'
+          cache: 'pip'
+
+      - name: 安装最小依赖
+        run: |
+          pip install --upgrade pip
+          pip install requests litellm
+
+      - name: 运行 Top10 选股
+        env:
+          MX_APIKEY: ${{ secrets.MX_APIKEY }}
+          POOL_QUERY: ${{ inputs.pool_query || vars.TOP10_POOL_QUERY || '' }}
+          TOP_N: ${{ inputs.top_n || '10' }}
+          SHORTLIST_SIZE: ${{ vars.TOP10_SHORTLIST_SIZE || '24' }}
+          USE_LLM: '1'
+          GEMINI_API_KEY: ${{ secrets.GEMINI_API_KEY }}
+          GEMINI_MODEL: ${{ vars.GEMINI_MODEL || 'gemini-4-hydrogen' }}
+          TELEGRAM_BOT_TOKEN: ${{ secrets.TELEGRAM_BOT_TOKEN }}
+          TELEGRAM_CHAT_ID: ${{ secrets.TELEGRAM_CHAT_ID }}
+        run: |
+          python scripts/top10_selector.py --output-dir data
+
+      - name: 展示结果
+        run: |
+          echo "===== Top10 代码 ====="
+          cat data/top10_codes.txt
+          echo ""
+          echo "===== 报告 ====="
+          cat data/top10_latest.md
+
+      - name: 上传 Top10 产物
+        uses: actions/upload-artifact@v4
+        with:
+          name: top10-${{ github.run_number }}
+          path: |
+            data/top10_latest.json
+            data/top10_latest.md
+            data/top10_codes.txt
+          retention-days: 30
+
+      - name: 写入 STOCK_LIST 变量（供深度分析使用）
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: |
+          set -e
+          CODES=$(cat data/top10_codes.txt)
+          echo "更新 STOCK_LIST = $CODES"
+          # 仓库级 Variable（优先）；Environment variable 同名时会覆盖，故两处都写
+          if curl -sS -X PATCH \
+            -H "Authorization: token $GH_TOKEN" \
+            -H "Accept: application/vnd.github+json" \
+            "https://api.github.com/repos/${GITHUB_REPOSITORY}/actions/variables/STOCK_LIST" \
+            -d "{\"name\":\"STOCK_LIST\",\"value\":\"$CODES\"}" \
+            -o /tmp/var_resp.json -w "%{http_code}" | grep -q '^200$'; then
+            echo "仓库变量 STOCK_LIST 已更新"
+          else
+            echo "仓库变量更新失败，尝试创建"
+            curl -sS -X POST \
+              -H "Authorization: token $GH_TOKEN" \
+              -H "Accept: application/vnd.github+json" \
+              "https://api.github.com/repos/${GITHUB_REPOSITORY}/actions/variables" \
+              -d "{\"name\":\"STOCK_LIST\",\"value\":\"$CODES\"}" || true
+          fi
+          # Environment STOCK_LIST 中的同名变量（主分析 workflow 实际注入源）
+          if curl -sS -X PATCH \
+            -H "Authorization: token $GH_TOKEN" \
+            -H "Accept: application/vnd.github+json" \
+            "https://api.github.com/repos/${GITHUB_REPOSITORY}/environments/STOCK_LIST/variables/STOCK_LIST" \
+            -d "{\"value\":\"$CODES\"}" \
+            -o /tmp/envvar_resp.json -w "%{http_code}" | grep -q '^200$'; then
+            echo "Environment 变量 STOCK_LIST 已更新"
+          else
+            echo "Environment 变量更新失败，尝试创建"
+            curl -sS -X POST \
+              -H "Authorization: token $GH_TOKEN" \
+              -H "Accept: application/vnd.github+json" \
+              "https://api.github.com/repos/${GITHUB_REPOSITORY}/environments/STOCK_LIST/variables" \
+              -d "{\"name\":\"STOCK_LIST\",\"value\":\"$CODES\"}" || true
+          fi
+
+      - name: 触发深度分析
+        if: ${{ github.event_name == 'schedule' || inputs.trigger_analysis }}
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: |
+          set -e
+          echo "触发 00-daily-analysis.yml"
+          curl -sS -X POST \
+            -H "Authorization: token $GH_TOKEN" \
+            -H "Accept: application/vnd.github+json" \
+            "https://api.github.com/repos/${GITHUB_REPOSITORY}/actions/workflows/00-daily-analysis.yml/dispatches" \
+            -d '{"ref":"main","inputs":{"mode":"full","force_run":true}}'
+          echo "已触发深度分析"
