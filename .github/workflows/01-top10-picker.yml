@@ -108,8 +108,9 @@ jobs:
           set -e
           git config user.name "github-actions[bot]"
           git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
-          git add data/top10_latest.json data/top10_latest.md data/top10_codes.txt \
-                  data/top10_history.jsonl data/top10_scorecard.md data/top10_scorecard.json
+          # data/ 在 .gitignore 中，但这三个目录下的产物需要回写仓库，故用 -f
+          git add -f data/top10_latest.json data/top10_latest.md data/top10_codes.txt \
+                     data/top10_history.jsonl data/top10_scorecard.md data/top10_scorecard.json
           if git diff --cached --quiet; then
             echo "无变化，跳过提交"
             exit 0
