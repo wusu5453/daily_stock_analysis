@@ -21,7 +21,7 @@ on:
         type: boolean
 
 permissions:
-  contents: read
+  contents: write
   actions: write
 
 concurrency:
@@ -69,6 +69,16 @@ jobs:
         run: |
           python scripts/top10_selector.py --output-dir data
 
+      - name: 更新前向记分卡（记录选股 + 跟踪 T+1/T+5/T+10）
+        env:
+          TOP10_BENCHMARK: ${{ vars.TOP10_BENCHMARK || 'sh000852' }}
+        run: |
+          python scripts/top10_scorecard.py \
+            --record data/top10_latest.json \
+            --history data/top10_history.jsonl \
+            --output-dir data \
+            --benchmark "$TOP10_BENCHMARK"
+
       - name: 展示结果
         run: |
           echo "===== Top10 代码 ====="
@@ -76,6 +86,9 @@ jobs:
           echo ""
           echo "===== 报告 ====="
           cat data/top10_latest.md
+          echo ""
+          echo "===== 前向记分卡 ====="
+          cat data/top10_scorecard.md
 
       - name: 上传 Top10 产物
         uses: actions/upload-artifact@v4
@@ -85,7 +98,35 @@ jobs:
             data/top10_latest.json
             data/top10_latest.md
             data/top10_codes.txt
+            data/top10_scorecard.md
+            data/top10_scorecard.json
+            data/top10_history.jsonl
           retention-days: 30
+
+      - name: 提交选股历史与记分卡回仓库
+        run: |
+          set -e
+          git config user.name "github-actions[bot]"
+          git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+          git add data/top10_latest.json data/top10_latest.md data/top10_codes.txt \
+                  data/top10_history.jsonl data/top10_scorecard.md data/top10_scorecard.json
+          if git diff --cached --quiet; then
+            echo "无变化，跳过提交"
+            exit 0
+          fi
+          PICK_DATE=$(TZ=Asia/Shanghai date +%F)
+          git commit -m "data: Top10 picks ${PICK_DATE} + scorecard"
+          for i in 1 2 3; do
+            if ! git pull --rebase --autostash origin main; then
+              git rebase --abort || true
+            fi
+            if git push origin HEAD:main; then
+              echo "已推送"
+              break
+            fi
+            echo "推送失败，第 $i 次重试..."
+            sleep 4
+          done
 
       - name: 触发深度分析（携带 Top10 代码）
         if: ${{ github.event_name == 'schedule' || inputs.trigger_analysis }}
