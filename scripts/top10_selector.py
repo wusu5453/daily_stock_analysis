@@ -406,6 +406,13 @@ def llm_rerank(
         "每项含 code、reason(不超过40字)、risk(不超过20字)。不要输出其他文字。\n\n{}"
     ).format(top_n, "\n".join(lines))
 
+    # 新版 Gemini 模型在 litellm 中不接受 temperature 等参数，统一让 litellm 丢弃不支持的参数，
+    # 避免回退档位因为 UnsupportedParamsError 直接失败
+    try:
+        litellm.drop_params = True  # type: ignore[attr-defined]
+    except Exception:  # noqa: BLE001
+        pass
+
     text = ""
     used_model = ""
     last_err = ""
@@ -420,7 +427,6 @@ def llm_rerank(
             resp = litellm.completion(
                 model=model,
                 messages=[{"role": "user", "content": prompt}],
-                temperature=0.2,
                 timeout=180,
                 **kwargs,
             )
