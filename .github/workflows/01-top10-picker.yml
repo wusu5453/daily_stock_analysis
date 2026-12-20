@@ -54,6 +54,7 @@ jobs:
           TOP_N: ${{ inputs.top_n || '10' }}
           SHORTLIST_SIZE: ${{ vars.TOP10_SHORTLIST_SIZE || '24' }}
           USE_LLM: '1'
+          WATCHLIST_CSV: data/watchlist.csv
           GEMINI_API_KEY: ${{ secrets.GEMINI_API_KEY }}
           GEMINI_MODEL: ${{ vars.GEMINI_MODEL || 'gemini-4-hydrogen' }}
           TELEGRAM_BOT_TOKEN: ${{ secrets.TELEGRAM_BOT_TOKEN }}
