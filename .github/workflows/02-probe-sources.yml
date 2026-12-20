@@ -1,0 +1,36 @@
+name: 数据源可达性探测
+
+on:
+  workflow_dispatch:
+    inputs:
+      date:
+        description: '探测基准交易日 YYYYMMDD（留空用 20261218）'
+        required: false
+        default: ''
+
+permissions:
+  contents: read
+
+jobs:
+  probe:
+    runs-on: ubuntu-latest
+    timeout-minutes: 15
+    steps:
+      - name: 检出代码
+        uses: actions/checkout@v5
+
+      - name: 设置 Python
+        uses: actions/setup-python@v6
+        with:
+          python-version: '3.11'
+          cache: 'pip'
+
+      - name: 安装依赖
+        run: |
+          pip install --upgrade pip -q
+          pip install -q requests akshare pandas
+
+      - name: 逐源探测
+        env:
+          PROBE_DATE: ${{ inputs.date || '20261218' }}
+        run: python scripts/probe_sources.py "$PROBE_DATE"
