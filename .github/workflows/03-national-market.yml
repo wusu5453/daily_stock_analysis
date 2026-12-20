@@ -1,0 +1,58 @@
+name: 国家队数据 · 份额/规模/龙虎榜/期指
+
+on:
+  # 每个交易日北京时间 23:10 抓取（UTC 15:10）
+  schedule:
+    - cron: '10 15 * * 1-5'
+  workflow_dispatch:
+
+permissions:
+  contents: write
+
+concurrency:
+  group: national-market-data
+  cancel-in-progress: false
+
+jobs:
+  fetch:
+    runs-on: ubuntu-latest
+    timeout-minutes: 25
+    env:
+      TZ: Asia/Shanghai
+      NATIONAL_DATA_DIR: ${{ github.workspace }}/data/national
+    steps:
+      - name: 检出代码
+        uses: actions/checkout@v5
+
+      - name: 设置 Python
+        uses: actions/setup-python@v6
+        with:
+          python-version: '3.11'
+          cache: 'pip'
+
+      - name: 安装依赖
+        run: |
+          pip install --upgrade pip -q
+          pip install -q requests akshare pandas numpy
+
+      - name: 抓取数据
+        run: |
+          mkdir -p data/national
+          python scripts/national/fetch_data.py
+          python scripts/national/fetch_amount.py
+          python scripts/national/fetch_futures.py
+          python scripts/national/fetch_lhb.py || echo "[WARN] fetch_lhb failed, keep previous version"
+
+      - name: 校验产物
+        run: python scripts/national/verify_data.py data/national real-data.json amount-data.json futures-data.json lhb-data.json?
+
+      - name: 提交数据
+        run: |
+          git config user.name "github-actions[bot]"
+          git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+          for f in real-data.json amount-data.json futures-data.json lhb-data.json; do
+            if [ -f "data/national/$f" ]; then git add -f "data/national/$f"; fi
+          done
+          if git diff --cached --quiet; then echo "no data change"; exit 0; fi
+          git commit -m "data: national share/lhb/futures $(TZ=Asia/Shanghai date +%F)"
+          git push

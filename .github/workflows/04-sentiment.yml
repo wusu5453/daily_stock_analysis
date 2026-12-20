@@ -1,0 +1,56 @@
+name: 情绪看板 · 规则化打分
+
+on:
+  # 每个交易日北京时间 23:35（UTC 15:35），排在 23:10 份额/期指之后
+  schedule:
+    - cron: '35 15 * * 1-5'
+  workflow_dispatch:
+
+permissions:
+  contents: write
+
+concurrency:
+  group: national-sentiment
+  cancel-in-progress: false
+
+jobs:
+  sentiment:
+    runs-on: ubuntu-latest
+    timeout-minutes: 20
+    env:
+      TZ: Asia/Shanghai
+      NATIONAL_DATA_DIR: ${{ github.workspace }}/data/national
+    steps:
+      - name: 检出代码
+        uses: actions/checkout@v5
+
+      - name: 设置 Python
+        uses: actions/setup-python@v6
+        with:
+          python-version: '3.11'
+          cache: 'pip'
+
+      - name: 安装依赖
+        run: |
+          pip install --upgrade pip -q
+          pip install -q requests akshare pandas numpy
+
+      - name: 生成情绪数据
+        run: |
+          python scripts/national/refresh_sentiment.py || { echo "[RETRY] 120s later"; sleep 120; python scripts/national/refresh_sentiment.py; }
+
+      - name: 校验产物
+        run: |
+          python scripts/national/verify_data.py data/national sentiment-data.json
+          test -s data/national/sentiment-history.jsonl
+
+      - name: 提交数据
+        run: |
+          git config user.name "github-actions[bot]"
+          git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+          for f in sentiment-data.json sentiment-history.jsonl; do
+            if [ -f "data/national/$f" ]; then git add -f "data/national/$f"; fi
+          done
+          if git diff --cached --quiet; then echo "no data change"; exit 0; fi
+          git commit -m "data: sentiment $(TZ=Asia/Shanghai date +%F)"
+          git push
