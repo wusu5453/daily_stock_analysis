@@ -1,0 +1,1183 @@
+{
+ "asOf": "2026-12-18",
+ "source": "通达信盘后包 + 腾讯前复权日线",
+ "scan": {
+  "universe": 4421,
+  "hardPass": 1062,
+  "techChecked": 150,
+  "oldCands": 20,
+  "newCands": 30,
+  "excluded": 0
+ },
+ "rules": {
+  "mcap": "30-800亿（已放开）",
+  "exclude": "科创/北交所/ST/退市/监控池/异动池（航天机器人已放开）",
+  "factor": "洗盘末期信号 + 概念/筹码/人气四维"
+ },
+ "note": "数据日2026-12-18。精选6只=洗盘经典3只（飞科电器、罗莱生活、宝立食品）+规则放开3只（洗盘扫描最高分 7/8；机器人概念龙头 8/16；机器人+筹码集中 7/16）。评分为规则信号，非买入依据。",
+ "picks": [
+  {
+   "code": "603868",
+   "name": "飞科电器",
+   "close": 38.55,
+   "mcap": 167.92,
+   "pe": 28.61,
+   "turn": 0.38,
+   "change": 1.98,
+   "score": 3,
+   "signals": [
+    "多头阳线",
+    "近期十字星",
+    "筹码轻"
+   ],
+   "tag": "洗盘四要素最齐全",
+   "pros": "换手0.38%、量比0.66；多头阳线、近期十字星、筹码轻；获利盘99%。",
+   "cons": "股东户数+11.01%有散户进场。",
+   "group": "洗盘经典",
+   "reason": "原精选保留（本次Top20池外，按原口径用最新行情复核）",
+   "dry": 1.034,
+   "maSpread": 5.35,
+   "profit": 0.988,
+   "holderChg": 11.01,
+   "holderDate": "2026-09-30"
+  },
+  {
+   "code": "002293",
+   "name": "罗莱生活",
+   "close": 13.36,
+   "mcap": 111.89,
+   "pe": 18.2,
+   "turn": 1.06,
+   "change": 1.14,
+   "score": 5,
+   "signals": [
+    "今日十字星",
+    "近期十字星",
+    "位置合适",
+    "筹码轻",
+    "股东减少"
+   ],
+   "tag": "筹码最优",
+   "pros": "换手1.06%、量比0.40；今日十字星、近期十字星、位置合适、筹码轻、股东减少；获利盘91%。",
+   "cons": "120日位置0.76偏高。",
+   "group": "洗盘经典",
+   "reason": "原精选保留（本次候选池内）",
+   "dry": 1.069,
+   "maSpread": 5.4,
+   "profit": 0.908,
+   "holderChg": -5.03,
+   "holderDate": "2026-09-30"
+  },
+  {
+   "code": "603170",
+   "name": "宝立食品",
+   "close": 14.13,
+   "mcap": 56.52,
+   "pe": 20.15,
+   "turn": 0.88,
+   "change": -0.42,
+   "score": 3,
+   "signals": [
+    "近期十字星",
+    "位置合适",
+    "筹码轻"
+   ],
+   "tag": "缩量小盘",
+   "pros": "换手0.88%、量比0.62；近期十字星、位置合适、筹码轻；获利盘91%。",
+   "cons": "股东户数+13.97%有散户进场。",
+   "group": "洗盘经典",
+   "reason": "原精选保留（本次Top20池外，按原口径用最新行情复核）",
+   "dry": 0.878,
+   "maSpread": 3.5,
+   "profit": 0.906,
+   "holderChg": 13.97,
+   "holderDate": "2026-09-30"
+  },
+  {
+   "code": "300770",
+   "name": "新媒股份",
+   "close": 39.08,
+   "mcap": 89.04,
+   "pe": 14.53,
+   "turn": 0.74,
+   "change": 0.26,
+   "score": 7,
+   "signals": [
+    "今日十字星",
+    "地量",
+    "均线粘合",
+    "近期十字星",
+    "位置合适",
+    "筹码轻",
+    "股东减少"
+   ],
+   "tag": "洗盘扫描最高分 7/8",
+   "pros": "换手0.74%、量比0.45（地量比0.404）；今日十字星、地量、均线粘合、近期十字星、位置合适、筹码轻、股东减少；获利盘78%。",
+   "cons": "120日位置0.78偏高。",
+   "group": "规则放开",
+   "reason": "市值上限放开到800亿后，本次洗盘扫描最高分",
+   "dry": 0.404,
+   "maSpread": 1.95,
+   "profit": 0.777,
+   "holderChg": -6.79,
+   "holderDate": "2026-12-10"
+  },
+  {
+   "code": "002617",
+   "name": "露笑科技",
+   "close": 5.7,
+   "mcap": 108.82,
+   "pe": 74.52,
+   "turn": 5.96,
+   "change": 10.04,
+   "score": 8,
+   "signals": [
+    "概念3/4",
+    "筹码2/4",
+    "庄0/4",
+    "人气3/4"
+   ],
+   "tag": "机器人概念龙头 8/16",
+   "pros": "四维8/16（概念3/筹码2/庄0/人气3）；90%集中度0.1804、获利盘50%；题材：机器人概念",
+   "cons": "当日涨幅10.04%追高风险。",
+   "group": "规则放开",
+   "reason": "概念主线龙头，机器人概念不再剔除后入选",
+   "dry": 1.104,
+   "maSpread": 1.81,
+   "profit": 0.496,
+   "holderChg": null,
+   "holderDate": null
+  },
+  {
+   "code": "002031",
+   "name": "巨轮智能",
+   "close": 5.57,
+   "mcap": 122.51,
+   "pe": -45.69,
+   "turn": 11.22,
+   "change": 10.08,
+   "score": 7,
+   "signals": [
+    "概念1/4",
+    "筹码3/4",
+    "庄0/4",
+    "人气3/4"
+   ],
+   "tag": "机器人+筹码集中 7/16",
+   "pros": "四维7/16（概念1/筹码3/庄0/人气3）；90%集中度0.1029、获利盘98%；题材：机器人概念、人形机器人、机器人执行器",
+   "cons": "当日涨幅10.08%追高风险。",
+   "group": "规则放开",
+   "reason": "机器人概念+90%筹码集中，规则放开后入选",
+   "dry": 3.153,
+   "maSpread": 8.24,
+   "profit": 0.976,
+   "holderChg": null,
+   "holderDate": null
+  }
+ ],
+ "candidates": [
+  {
+   "code": "300770",
+   "name": "新媒股份",
+   "close": 39.08,
+   "mcap": 89.04,
+   "pe": 14.53,
+   "turn": 0.74,
+   "change": 0.26,
+   "score": 7,
+   "signals": [
+    "今日十字星",
+    "地量",
+    "均线粘合",
+    "近期十字星",
+    "位置合适",
+    "筹码轻",
+    "股东减少"
+   ],
+   "holderChg": -6.79,
+   "holderDate": "2026-12-10",
+   "premium": true,
+   "src": "洗盘"
+  },
+  {
+   "code": "605338",
+   "name": "巴比食品",
+   "close": 22.68,
+   "mcap": 54.33,
+   "pe": 19.18,
+   "turn": 1.2,
+   "change": 0.35,
+   "score": 6,
+   "signals": [
+    "今日十字星",
+    "地量",
+    "近期十字星",
+    "位置合适",
+    "筹码轻",
+    "股东减少"
+   ],
+   "holderChg": -5.56,
+   "holderDate": "2026-11-10",
+   "premium": true,
+   "src": "洗盘"
+  },
+  {
+   "code": "603128",
+   "name": "华贸物流",
+   "close": 5.03,
+   "mcap": 65.85,
+   "pe": 13.28,
+   "turn": 0.5,
+   "change": 0.2,
+   "score": 5,
+   "signals": [
+    "今日十字星",
+    "均线粘合",
+    "多头阳线",
+    "近期十字星",
+    "股东减少"
+   ],
+   "holderChg": -6.08,
+   "holderDate": "2026-09-30",
+   "premium": true,
+   "src": "洗盘"
+  },
+  {
+   "code": "002293",
+   "name": "罗莱生活",
+   "close": 13.36,
+   "mcap": 111.89,
+   "pe": 18.2,
+   "turn": 1.06,
+   "change": 1.14,
+   "score": 5,
+   "signals": [
+    "今日十字星",
+    "近期十字星",
+    "位置合适",
+    "筹码轻",
+    "股东减少"
+   ],
+   "holderChg": -5.03,
+   "holderDate": "2026-09-30",
+   "premium": true,
+   "src": "洗盘"
+  },
+  {
+   "code": "002606",
+   "name": "大连电瓷",
+   "close": 12.82,
+   "mcap": 56.29,
+   "pe": 14.88,
+   "turn": 2.53,
+   "change": 0.08,
+   "score": 5,
+   "signals": [
+    "今日十字星",
+    "近期十字星",
+    "位置合适",
+    "筹码轻",
+    "股东减少"
+   ],
+   "holderChg": -0.96,
+   "holderDate": "2026-11-30",
+   "premium": true,
+   "src": "洗盘"
+  },
+  {
+   "code": "300832",
+   "name": "新产业",
+   "close": 60.81,
+   "mcap": 477.8,
+   "pe": 26.46,
+   "turn": 0.45,
+   "change": 1.11,
+   "score": 5,
+   "signals": [
+    "地量",
+    "多头阳线",
+    "近期十字星",
+    "筹码轻",
+    "股东减少"
+   ],
+   "holderChg": -14.48,
+   "holderDate": "2026-09-30",
+   "premium": true,
+   "src": "洗盘"
+  },
+  {
+   "code": "002452",
+   "name": "长高电气",
+   "close": 11.62,
+   "mcap": 72.08,
+   "pe": 9.46,
+   "turn": 1.89,
+   "change": 0.26,
+   "score": 5,
+   "signals": [
+    "今日十字星",
+    "近期十字星",
+    "位置合适",
+    "筹码轻",
+    "股东减少"
+   ],
+   "holderChg": -20.78,
+   "holderDate": "2026-09-30",
+   "premium": true,
+   "src": "洗盘"
+  },
+  {
+   "code": "601058",
+   "name": "赛轮轮胎",
+   "close": 12.82,
+   "mcap": 421.53,
+   "pe": 12.53,
+   "turn": 0.8,
+   "change": 0.71,
+   "score": 5,
+   "signals": [
+    "今日十字星",
+    "近期十字星",
+    "位置合适",
+    "筹码轻",
+    "股东减少"
+   ],
+   "holderChg": -22.07,
+   "holderDate": "2026-09-30",
+   "premium": true,
+   "src": "洗盘"
+  },
+  {
+   "code": "002508",
+   "name": "老板电器",
+   "close": 15.45,
+   "mcap": 146.01,
+   "pe": 15.58,
+   "turn": 0.96,
+   "change": 0.13,
+   "score": 5,
+   "signals": [
+    "今日十字星",
+    "均线粘合",
+    "近期十字星",
+    "位置合适",
+    "股东减少"
+   ],
+   "holderChg": -2.04,
+   "holderDate": "2026-09-30",
+   "premium": true,
+   "src": "洗盘"
+  },
+  {
+   "code": "300146",
+   "name": "汤臣倍健",
+   "close": 10.46,
+   "mcap": 176.95,
+   "pe": 25.74,
+   "turn": 2.25,
+   "change": 0.0,
+   "score": 4,
+   "signals": [
+    "今日十字星",
+    "近期十字星",
+    "位置合适",
+    "筹码轻"
+   ],
+   "holderChg": 4.03,
+   "holderDate": "2026-09-30",
+   "premium": true,
+   "src": "洗盘"
+  },
+  {
+   "code": "600085",
+   "name": "同仁堂",
+   "close": 25.01,
+   "mcap": 343.0,
+   "pe": 39.09,
+   "turn": 0.52,
+   "change": 0.12,
+   "score": 4,
+   "signals": [
+    "今日十字星",
+    "近期十字星",
+    "位置合适",
+    "筹码轻"
+   ],
+   "holderChg": 0.46,
+   "holderDate": "2026-09-30",
+   "premium": true,
+   "src": "洗盘"
+  },
+  {
+   "code": "000921",
+   "name": "海信家电",
+   "close": 24.89,
+   "mcap": 344.42,
+   "pe": 15.49,
+   "turn": 0.56,
+   "change": -0.28,
+   "score": 4,
+   "signals": [
+    "今日十字星",
+    "地量",
+    "近期十字星",
+    "位置合适"
+   ],
+   "holderChg": 2.06,
+   "holderDate": "2025-01-20",
+   "premium": true,
+   "src": "洗盘"
+  },
+  {
+   "code": "002588",
+   "name": "史丹利",
+   "close": 8.16,
+   "mcap": 93.99,
+   "pe": 10.83,
+   "turn": 0.56,
+   "change": 0.0,
+   "score": 4,
+   "signals": [
+    "今日十字星",
+    "近期十字星",
+    "位置合适",
+    "筹码轻"
+   ],
+   "holderChg": 13.32,
+   "holderDate": "2026-09-30",
+   "premium": true,
+   "src": "洗盘"
+  },
+  {
+   "code": "600694",
+   "name": "大商股份",
+   "close": 15.01,
+   "mcap": 56.86,
+   "pe": 12.61,
+   "turn": 1.09,
+   "change": -0.53,
+   "score": 4,
+   "signals": [
+    "地量",
+    "近期十字星",
+    "位置合适",
+    "筹码轻"
+   ],
+   "holderChg": 2.93,
+   "holderDate": "2026-09-30",
+   "premium": true,
+   "src": "洗盘"
+  },
+  {
+   "code": "002216",
+   "name": "三全食品",
+   "close": 12.83,
+   "mcap": 112.8,
+   "pe": 20.05,
+   "turn": 0.97,
+   "change": 0.23,
+   "score": 4,
+   "signals": [
+    "今日十字星",
+    "近期十字星",
+    "位置合适",
+    "筹码轻"
+   ],
+   "holderChg": 13.21,
+   "holderDate": "2026-09-30",
+   "premium": true,
+   "src": "洗盘"
+  },
+  {
+   "code": "603858",
+   "name": "步长制药",
+   "close": 14.41,
+   "mcap": 151.96,
+   "pe": 53.92,
+   "turn": 0.43,
+   "change": -0.62,
+   "score": 4,
+   "signals": [
+    "均线粘合",
+    "近期十字星",
+    "位置合适",
+    "筹码轻"
+   ],
+   "holderChg": 2.94,
+   "holderDate": "2026-09-30",
+   "premium": true,
+   "src": "洗盘"
+  },
+  {
+   "code": "600211",
+   "name": "西藏药业",
+   "close": 36.91,
+   "mcap": 118.97,
+   "pe": 11.99,
+   "turn": 0.45,
+   "change": 0.22,
+   "score": 4,
+   "signals": [
+    "今日十字星",
+    "地量",
+    "近期十字星",
+    "位置合适"
+   ],
+   "holderChg": 4.48,
+   "holderDate": "2026-09-30",
+   "premium": true,
+   "src": "洗盘"
+  },
+  {
+   "code": "600681",
+   "name": "百川能源",
+   "close": 3.38,
+   "mcap": 45.32,
+   "pe": 20.48,
+   "turn": 0.9,
+   "change": 1.2,
+   "score": 4,
+   "signals": [
+    "地量",
+    "均线粘合",
+    "近期十字星",
+    "位置合适"
+   ],
+   "holderChg": 3.87,
+   "holderDate": "2026-09-30",
+   "premium": true,
+   "src": "洗盘"
+  },
+  {
+   "code": "002332",
+   "name": "仙琚制药",
+   "close": 8.5,
+   "mcap": 84.08,
+   "pe": 18.08,
+   "turn": 0.58,
+   "change": 0.35,
+   "score": 4,
+   "signals": [
+    "今日十字星",
+    "均线粘合",
+    "近期十字星",
+    "位置合适"
+   ],
+   "holderChg": 0.0,
+   "holderDate": "2026-11-11",
+   "premium": true,
+   "src": "洗盘"
+  },
+  {
+   "code": "300888",
+   "name": "稳健医疗",
+   "close": 28.9,
+   "mcap": 168.48,
+   "pe": 21.68,
+   "turn": 0.61,
+   "change": -1.37,
+   "score": 4,
+   "signals": [
+    "今日十字星",
+    "近期十字星",
+    "位置合适",
+    "筹码轻"
+   ],
+   "holderChg": 1.16,
+   "holderDate": "2026-09-30",
+   "premium": true,
+   "src": "洗盘"
+  },
+  {
+   "code": "000993",
+   "name": "闽东电力",
+   "close": 12.87,
+   "mcap": 58.94,
+   "pe": 450.56,
+   "turn": 18.96,
+   "change": 3.79,
+   "score": 12,
+   "signals": [
+    "概念3/4",
+    "筹码4/4",
+    "庄1/4",
+    "人气4/4"
+   ],
+   "holderChg": 29.38,
+   "holderDate": "2026-11-30",
+   "premium": true,
+   "src": "概念"
+  },
+  {
+   "code": "000888",
+   "name": "峨眉山Ａ",
+   "close": 14.96,
+   "mcap": 78.83,
+   "pe": 39.62,
+   "turn": 10.57,
+   "change": 10.0,
+   "score": 11,
+   "signals": [
+    "概念3/4",
+    "筹码3/4",
+    "庄1/4",
+    "人气4/4"
+   ],
+   "holderChg": 0.57,
+   "holderDate": "2026-11-30",
+   "premium": true,
+   "src": "概念"
+  },
+  {
+   "code": "002693",
+   "name": "双成药业",
+   "close": 8.09,
+   "mcap": 33.55,
+   "pe": 76.22,
+   "turn": 12.24,
+   "change": 10.07,
+   "score": 11,
+   "signals": [
+    "概念4/4",
+    "筹码3/4",
+    "人气4/4"
+   ],
+   "holderChg": 10.6,
+   "holderDate": "2026-09-30",
+   "premium": true,
+   "src": "概念"
+  },
+  {
+   "code": "300078",
+   "name": "思创智联",
+   "close": 2.74,
+   "mcap": 30.63,
+   "pe": -30.69,
+   "turn": 11.83,
+   "change": 20.18,
+   "score": 11,
+   "signals": [
+    "概念2/4",
+    "筹码3/4",
+    "庄2/4",
+    "人气4/4",
+    "股东减少"
+   ],
+   "holderChg": -3.26,
+   "holderDate": "2026-09-30",
+   "premium": true,
+   "src": "概念"
+  },
+  {
+   "code": "000555",
+   "name": "神州信息",
+   "close": 13.22,
+   "mcap": 129.0,
+   "pe": -95.55,
+   "turn": 20.64,
+   "change": 0.99,
+   "score": 11,
+   "signals": [
+    "概念3/4",
+    "筹码3/4",
+    "庄1/4",
+    "人气4/4",
+    "股东减少"
+   ],
+   "holderChg": -1.87,
+   "holderDate": "2026-09-30",
+   "premium": true,
+   "src": "概念"
+  },
+  {
+   "code": "603690",
+   "name": "至纯科技",
+   "close": 21.25,
+   "mcap": 81.38,
+   "pe": -7.63,
+   "turn": 12.19,
+   "change": 9.99,
+   "score": 10,
+   "signals": [
+    "概念2/4",
+    "筹码3/4",
+    "庄1/4",
+    "人气4/4",
+    "股东减少"
+   ],
+   "holderChg": -19.39,
+   "holderDate": "2026-09-30",
+   "premium": true,
+   "src": "概念"
+  },
+  {
+   "code": "001317",
+   "name": "三羊马",
+   "close": 44.96,
+   "mcap": 38.47,
+   "pe": 362.44,
+   "turn": 13.49,
+   "change": 10.01,
+   "score": 10,
+   "signals": [
+    "概念3/4",
+    "筹码2/4",
+    "庄1/4",
+    "人气4/4"
+   ],
+   "holderChg": 0.72,
+   "holderDate": "2026-11-30",
+   "premium": true,
+   "src": "概念"
+  },
+  {
+   "code": "600868",
+   "name": "梅雁吉祥",
+   "close": 2.6,
+   "mcap": 49.35,
+   "pe": -66.33,
+   "turn": 8.53,
+   "change": 10.17,
+   "score": 10,
+   "signals": [
+    "概念3/4",
+    "筹码2/4",
+    "庄1/4",
+    "人气4/4",
+    "股东减少"
+   ],
+   "holderChg": -3.18,
+   "holderDate": "2026-09-30",
+   "premium": true,
+   "src": "概念"
+  },
+  {
+   "code": "002565",
+   "name": "顺灏股份",
+   "close": 9.31,
+   "mcap": 98.68,
+   "pe": -706.66,
+   "turn": 14.31,
+   "change": 10.05,
+   "score": 10,
+   "signals": [
+    "概念1/4",
+    "筹码4/4",
+    "庄2/4",
+    "人气3/4",
+    "股东减少"
+   ],
+   "holderChg": -2.53,
+   "holderDate": "2026-09-30",
+   "premium": true,
+   "src": "概念"
+  },
+  {
+   "code": "002609",
+   "name": "捷顺科技",
+   "close": 8.2,
+   "mcap": 52.76,
+   "pe": 93.6,
+   "turn": 7.03,
+   "change": 10.07,
+   "score": 10,
+   "signals": [
+    "概念2/4",
+    "筹码3/4",
+    "庄1/4",
+    "人气4/4",
+    "股东减少"
+   ],
+   "holderChg": -0.77,
+   "holderDate": "2026-09-30",
+   "premium": true,
+   "src": "概念"
+  },
+  {
+   "code": "600103",
+   "name": "青山纸业",
+   "close": 3.72,
+   "mcap": 82.3,
+   "pe": 148.86,
+   "turn": 21.3,
+   "change": 2.48,
+   "score": 10,
+   "signals": [
+    "概念2/4",
+    "筹码4/4",
+    "人气4/4"
+   ],
+   "holderChg": 22.62,
+   "holderDate": "2026-09-30",
+   "premium": true,
+   "src": "概念"
+  },
+  {
+   "code": "300056",
+   "name": "中创环保",
+   "close": 9.29,
+   "mcap": 35.81,
+   "pe": -31.61,
+   "turn": 17.97,
+   "change": 20.03,
+   "score": 10,
+   "signals": [
+    "概念2/4",
+    "筹码3/4",
+    "庄2/4",
+    "人气3/4",
+    "股东减少"
+   ],
+   "holderChg": -7.84,
+   "holderDate": "2026-09-30",
+   "premium": true,
+   "src": "概念"
+  },
+  {
+   "code": "605011",
+   "name": "杭州热电",
+   "close": 18.68,
+   "mcap": 74.74,
+   "pe": 44.37,
+   "turn": 8.79,
+   "change": 7.05,
+   "score": 10,
+   "signals": [
+    "概念3/4",
+    "筹码3/4",
+    "人气4/4"
+   ],
+   "holderChg": 9.29,
+   "holderDate": "2026-09-30",
+   "premium": true,
+   "src": "概念"
+  },
+  {
+   "code": "600785",
+   "name": "新华百货",
+   "close": 11.58,
+   "mcap": 36.58,
+   "pe": 51.69,
+   "turn": 17.84,
+   "change": 5.66,
+   "score": 10,
+   "signals": [
+    "概念3/4",
+    "筹码3/4",
+    "人气4/4"
+   ],
+   "holderChg": 0.0,
+   "holderDate": "2026-12-14",
+   "premium": true,
+   "src": "概念"
+  },
+  {
+   "code": "002119",
+   "name": "康强电子",
+   "close": 21.92,
+   "mcap": 82.26,
+   "pe": 51.56,
+   "turn": 21.71,
+   "change": 9.98,
+   "score": 9,
+   "signals": [
+    "概念2/4",
+    "筹码3/4",
+    "庄1/4",
+    "人气3/4"
+   ],
+   "holderChg": 0.71,
+   "holderDate": "2026-09-30",
+   "premium": true,
+   "src": "概念"
+  },
+  {
+   "code": "603316",
+   "name": "诚邦股份",
+   "close": 14.41,
+   "mcap": 40.07,
+   "pe": -38.01,
+   "turn": 21.3,
+   "change": 10.0,
+   "score": 9,
+   "signals": [
+    "概念3/4",
+    "筹码2/4",
+    "人气4/4"
+   ],
+   "holderChg": 18.24,
+   "holderDate": "2026-09-30",
+   "premium": true,
+   "src": "概念"
+  },
+  {
+   "code": "000881",
+   "name": "中广核技",
+   "close": 6.88,
+   "mcap": 65.05,
+   "pe": -17.82,
+   "turn": 5.57,
+   "change": 10.08,
+   "score": 9,
+   "signals": [
+    "概念2/4",
+    "筹码2/4",
+    "庄1/4",
+    "人气4/4"
+   ],
+   "holderChg": 0.29,
+   "holderDate": "2026-09-30",
+   "premium": true,
+   "src": "概念"
+  },
+  {
+   "code": "002172",
+   "name": "澳洋健康",
+   "close": 4.8,
+   "mcap": 36.76,
+   "pe": 95.06,
+   "turn": 21.44,
+   "change": 6.19,
+   "score": 9,
+   "signals": [
+    "概念2/4",
+    "筹码4/4",
+    "人气3/4"
+   ],
+   "holderChg": 82.93,
+   "holderDate": "2026-09-30",
+   "premium": true,
+   "src": "概念"
+  },
+  {
+   "code": "001212",
+   "name": "中旗新材",
+   "close": 31.25,
+   "mcap": 62.8,
+   "pe": -141.74,
+   "turn": 13.32,
+   "change": 7.02,
+   "score": 9,
+   "signals": [
+    "概念2/4",
+    "筹码3/4",
+    "人气4/4"
+   ],
+   "holderChg": 0.13,
+   "holderDate": "2026-09-30",
+   "premium": true,
+   "src": "概念"
+  },
+  {
+   "code": "603266",
+   "name": "天龙股份",
+   "close": 16.26,
+   "mcap": 32.34,
+   "pe": 39.64,
+   "turn": 12.32,
+   "change": 5.11,
+   "score": 9,
+   "signals": [
+    "概念2/4",
+    "筹码3/4",
+    "人气4/4"
+   ],
+   "holderChg": null,
+   "holderDate": null,
+   "premium": true,
+   "src": "概念"
+  },
+  {
+   "code": "002617",
+   "name": "露笑科技",
+   "close": 5.7,
+   "mcap": 108.82,
+   "pe": 74.52,
+   "turn": 5.96,
+   "change": 10.04,
+   "score": 8,
+   "signals": [
+    "概念3/4",
+    "筹码2/4",
+    "人气3/4"
+   ],
+   "holderChg": null,
+   "holderDate": null,
+   "premium": true,
+   "src": "概念"
+  },
+  {
+   "code": "002368",
+   "name": "太极股份",
+   "close": 14.32,
+   "mcap": 89.25,
+   "pe": -7.28,
+   "turn": 10.94,
+   "change": 9.98,
+   "score": 8,
+   "signals": [
+    "概念3/4",
+    "筹码1/4",
+    "人气4/4"
+   ],
+   "holderChg": null,
+   "holderDate": null,
+   "premium": true,
+   "src": "概念"
+  },
+  {
+   "code": "002017",
+   "name": "东信和平",
+   "close": 18.46,
+   "mcap": 107.15,
+   "pe": 62.26,
+   "turn": 15.58,
+   "change": 10.01,
+   "score": 8,
+   "signals": [
+    "概念3/4",
+    "筹码2/4",
+    "人气3/4"
+   ],
+   "holderChg": null,
+   "holderDate": null,
+   "premium": true,
+   "src": "概念"
+  },
+  {
+   "code": "000572",
+   "name": "海马汽车",
+   "close": 3.5,
+   "mcap": 57.56,
+   "pe": -30.99,
+   "turn": 10.77,
+   "change": 10.06,
+   "score": 8,
+   "signals": [
+    "概念2/4",
+    "筹码3/4",
+    "人气3/4"
+   ],
+   "holderChg": null,
+   "holderDate": null,
+   "premium": true,
+   "src": "概念"
+  },
+  {
+   "code": "002163",
+   "name": "海南发展",
+   "close": 6.75,
+   "mcap": 57.03,
+   "pe": -33.44,
+   "turn": 4.39,
+   "change": 9.93,
+   "score": 8,
+   "signals": [
+    "概念2/4",
+    "筹码2/4",
+    "人气4/4"
+   ],
+   "holderChg": null,
+   "holderDate": null,
+   "premium": true,
+   "src": "概念"
+  },
+  {
+   "code": "600396",
+   "name": "华电辽能",
+   "close": 9.81,
+   "mcap": 144.47,
+   "pe": -197.08,
+   "turn": 16.0,
+   "change": 9.98,
+   "score": 8,
+   "signals": [
+    "概念3/4",
+    "筹码2/4",
+    "人气3/4"
+   ],
+   "holderChg": null,
+   "holderDate": null,
+   "premium": true,
+   "src": "概念"
+  },
+  {
+   "code": "002724",
+   "name": "海洋王",
+   "close": 11.59,
+   "mcap": 89.42,
+   "pe": 75.83,
+   "turn": 10.9,
+   "change": 9.96,
+   "score": 8,
+   "signals": [
+    "概念2/4",
+    "筹码3/4",
+    "人气3/4"
+   ],
+   "holderChg": null,
+   "holderDate": null,
+   "premium": true,
+   "src": "概念"
+  },
+  {
+   "code": "000573",
+   "name": "粤宏远Ａ",
+   "close": 5.07,
+   "mcap": 32.36,
+   "pe": 116.82,
+   "turn": 12.63,
+   "change": 9.98,
+   "score": 8,
+   "signals": [
+    "概念2/4",
+    "筹码1/4",
+    "庄1/4",
+    "人气4/4"
+   ],
+   "holderChg": null,
+   "holderDate": null,
+   "premium": true,
+   "src": "概念"
+  },
+  {
+   "code": "002248",
+   "name": "华东数控",
+   "close": 10.37,
+   "mcap": 31.89,
+   "pe": 119.7,
+   "turn": 17.61,
+   "change": 9.97,
+   "score": 8,
+   "signals": [
+    "概念1/4",
+    "筹码3/4",
+    "人气4/4"
+   ],
+   "holderChg": 15.55,
+   "holderDate": "2026-09-30",
+   "premium": true,
+   "src": "概念"
+  },
+  {
+   "code": "002031",
+   "name": "巨轮智能",
+   "close": 5.57,
+   "mcap": 122.51,
+   "pe": -45.69,
+   "turn": 11.22,
+   "change": 10.08,
+   "score": 7,
+   "signals": [
+    "概念1/4",
+    "筹码3/4",
+    "人气3/4"
+   ],
+   "holderChg": null,
+   "holderDate": null,
+   "premium": true,
+   "src": "概念"
+  }
+ ],
+ "excluded": []
+}

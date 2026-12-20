@@ -1,0 +1,19 @@
+{
+ "asOf": "2026-12-18",
+ "source": "a-stock-data breakout scanner (tdx + tencent qfq kline)",
+ "scan": {
+  "universe": 4421,
+  "hardPass": 83,
+  "klineChecked": 83,
+  "hitCount": 0
+ },
+ "rules": {
+  "box": "近60根(不含最近3根)振幅≤25.0%，收盘站上箱体上沿×0.98",
+  "position": "120日区间位置≤0.65",
+  "volume": "最近3根最大量/此前20日均量≥2.0倍，且放量日收阳",
+  "mcap": "30-800亿",
+  "theme": "保留航天/机器人概念"
+ },
+ "note": "数据日2026-12-18。底部横盘+放量+位置筛选，命中0只；评分为规则信号，非买入依据。",
+ "breakouts": []
+}
