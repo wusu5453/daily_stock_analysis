@@ -1,11 +1,11 @@
 {
   "meta": {
-    "generated_at": "2026-12-20 13:02:24",
+    "generated_at": "2026-12-20 13:06:17",
     "pool_source": "dataList",
     "pool_size": 51,
     "pool_query": "今日涨幅大于2%小于6%，换手率大于3%小于15%，成交额大于2亿，非ST，非北交所，总市值大于50亿小于1000亿的A股",
-    "llm_used": false,
-    "llm_model": "",
+    "llm_used": true,
+    "llm_model": "gemini/gemini-helium",
     "weights": {
       "momentum": 0.25,
       "activity": 0.2,
@@ -42,7 +42,9 @@
       "score": 100.15,
       "risk_notes": [
         "自选股加分"
-      ]
+      ],
+      "llm_reason": "因子第一，成交40亿量价齐升，PE仅4.27低估且动量强，短线承接佳。",
+      "llm_risk": "换手13.8%偏高，警惕冲高分歧"
     },
     {
       "code": "600171",
@@ -70,7 +72,9 @@
       "score": 90.76,
       "risk_notes": [
         "自选股加分"
-      ]
+      ],
+      "llm_reason": "涨幅5.93%领跑，成交23亿放量换手14%，科技动量与流动性俱佳。",
+      "llm_risk": "PE71.9偏高，高换手防回落"
     },
     {
       "code": "300456",
@@ -98,7 +102,9 @@
       "score": 83.76,
       "risk_notes": [
         "自选股加分"
-      ]
+      ],
+      "llm_reason": "因子第三，PE7.86低估，量比1.86成交15.8亿，温和放量稳健。",
+      "llm_risk": "涨幅偏温和，需观察量能持续性"
     },
     {
       "code": "000815",
@@ -126,7 +132,9 @@
       "score": 79.45,
       "risk_notes": [
         "自选股加分"
-      ]
+      ],
+      "llm_reason": "涨4.86%量比2.23显著放量，成交近10亿，资金介入明显弹性足。",
+      "llm_risk": "PE高达145，纯情绪博弈波动大"
     },
     {
       "code": "000533",
@@ -154,7 +162,9 @@
       "score": 79.09,
       "risk_notes": [
         "自选股加分"
-      ]
+      ],
+      "llm_reason": "因子靠前，涨4.77%换手14.2%，成交近10亿，中小盘短线活跃。",
+      "llm_risk": "PE偏高且高换手，防获利盘兑现"
     },
     {
       "code": "601330",
@@ -180,59 +190,9 @@
       "base_score": 78.72,
       "penalty": 0.0,
       "score": 78.72,
-      "risk_notes": []
-    },
-    {
-      "code": "601086",
-      "name": "国芳集团",
-      "market": "SH",
-      "price": 10.92,
-      "chg": 4.9,
-      "turnover": 10.77,
-      "volume_ratio": 0.98,
-      "amount": 779000000.0,
-      "pe": 59.89,
-      "pb": 4.5076,
-      "float_mv": 7273000000.0,
-      "is_st": false,
-      "factor_scores": {
-        "momentum": 88.8,
-        "activity": 100.0,
-        "volume": 99.0,
-        "liquidity": 74.0,
-        "valuation": 43.0,
-        "size": 50.0
-      },
-      "base_score": 78.05,
-      "penalty": 0.0,
-      "score": 78.05,
-      "risk_notes": []
-    },
-    {
-      "code": "002174",
-      "name": "游族网络",
-      "market": "SZ",
-      "price": 9.74,
-      "chg": 3.4,
-      "turnover": 4.11,
-      "volume_ratio": 1.44,
-      "amount": 399000000.0,
-      "pe": 50.41,
-      "pb": 2.1109,
-      "float_mv": 9538000000.0,
-      "is_st": false,
-      "factor_scores": {
-        "momentum": 67.8,
-        "activity": 100.0,
-        "volume": 100.0,
-        "liquidity": 36.0,
-        "valuation": 72.4,
-        "size": 74.0
-      },
-      "base_score": 77.43,
-      "penalty": 0.0,
-      "score": 77.43,
-      "risk_notes": []
+      "risk_notes": [],
+      "llm_reason": "量比2.7放量启动，涨4.02%，PE12.52低估且无风险标签，性价比高。",
+      "llm_risk": "成交2.8亿偏小，流动性弹性受限"
     },
     {
       "code": "603399",
@@ -260,7 +220,9 @@
       "score": 77.37,
       "risk_notes": [
         "自选股加分"
-      ]
+      ],
+      "llm_reason": "量比2.19换手14.8%，成交8.2亿量能充沛，小市值短线弹性好。",
+      "llm_risk": "PE91偏高，高换手次日分歧大"
     },
     {
       "code": "002889",
@@ -286,7 +248,65 @@
       "base_score": 76.59,
       "penalty": 0.0,
       "score": 76.59,
-      "risk_notes": []
+      "risk_notes": [],
+      "llm_reason": "涨4.56%换手12.2%，PE32.8估值合理，37亿小盘无风险标签。",
+      "llm_risk": "量比1.26偏温和，注意追高节奏"
+    },
+    {
+      "code": "688049",
+      "name": "炬芯科技",
+      "market": "SH",
+      "price": 48.39,
+      "chg": 3.18,
+      "turnover": 9.74,
+      "volume_ratio": 1.83,
+      "amount": 844000000.0,
+      "pe": 35.13,
+      "pb": 3.8731,
+      "float_mv": 8517000000.0,
+      "is_st": false,
+      "factor_scores": {
+        "momentum": 60.8,
+        "activity": 100.0,
+        "volume": 100.0,
+        "liquidity": 80.0,
+        "valuation": 58.2,
+        "size": 66.0
+      },
+      "base_score": 76.45,
+      "penalty": 0.0,
+      "score": 76.45,
+      "risk_notes": [],
+      "llm_reason": "量比1.83放量，成交8.4亿，PE35.1在科技股合理，无风险标签。",
+      "llm_risk": "科创板波动大，关注3.18%延续性"
+    },
+    {
+      "code": "301608",
+      "name": "博实结",
+      "market": "SZ",
+      "price": 52.01,
+      "chg": 4.86,
+      "turnover": 11.3,
+      "volume_ratio": 3.52,
+      "amount": 355000000.0,
+      "pe": 27.03,
+      "pb": 3.044,
+      "float_mv": 3095000000.0,
+      "is_st": false,
+      "factor_scores": {
+        "momentum": 87.4,
+        "activity": 100.0,
+        "volume": 59.2,
+        "liquidity": 24.0,
+        "valuation": 74.1,
+        "size": 2.0
+      },
+      "base_score": 68.15,
+      "penalty": 0.0,
+      "score": 68.15,
+      "risk_notes": [],
+      "llm_reason": "量比3.52全场最高，涨4.86%，PE27低估，31亿小盘爆发力强。",
+      "llm_risk": "因子分偏低，成交3.5亿防冲高回落"
     }
   ]
 }
