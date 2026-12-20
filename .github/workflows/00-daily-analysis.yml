@@ -82,7 +82,8 @@ jobs:
           LITELLM_CONFIG_YAML: ${{ vars.LITELLM_CONFIG_YAML || secrets.LITELLM_CONFIG_YAML }}
           LITELLM_API_KEY: ${{ secrets.LITELLM_API_KEY }}
           LITELLM_MODEL: ${{ vars.LITELLM_MODEL || secrets.LITELLM_MODEL }}
-          LITELLM_FALLBACK_MODELS: ${{ vars.LITELLM_FALLBACK_MODELS || secrets.LITELLM_FALLBACK_MODELS }}
+          # 三档模型链：主模型(GEMINI_MODEL) → 本行第 1 项 → 本行第 2 项；可在此追加 nvidia_nim/…、groq/… 模型 ID
+          LITELLM_FALLBACK_MODELS: ${{ vars.LITELLM_FALLBACK_MODELS || 'gemini/gemini-3.8-flash,gemini/gemini-3.5-flash-lite' }}
           AGENT_LITELLM_MODEL: ${{ vars.AGENT_LITELLM_MODEL || secrets.AGENT_LITELLM_MODEL }}
           VISION_MODEL: ${{ vars.VISION_MODEL || secrets.VISION_MODEL }}
           OPENAI_VISION_MODEL: ${{ vars.OPENAI_VISION_MODEL || secrets.OPENAI_VISION_MODEL }}
@@ -124,8 +125,10 @@ jobs:
           # Gemini AI（主选）
           GEMINI_API_KEY: ${{ secrets.GEMINI_API_KEY }}
           GEMINI_API_KEYS: ${{ secrets.GEMINI_API_KEYS }}
-          GEMINI_MODEL: ${{ vars.GEMINI_MODEL || secrets.GEMINI_MODEL || 'gemini-4-hydrogen' }}
-          GEMINI_MODEL_FALLBACK: ${{ vars.GEMINI_MODEL_FALLBACK || secrets.GEMINI_MODEL_FALLBACK || 'gemini-3.5-flash-lite' }}
+          # 三档模型链固定写死，避免旧的 Repository Variable GEMINI_MODEL=gemini-4-hydrogen 覆盖
+          # 主：gemini-helium（最新 Flash 档，免费层可用）→ 备：gemini-3.8-flash → 兜底：gemini-3.5-flash-lite（500 次/天）
+          GEMINI_MODEL: gemini-helium
+          GEMINI_MODEL_FALLBACK: gemini-3.8-flash
           GEMINI_REQUEST_DELAY: '3.0'
           
           # AIHubMix（优先于 OPENAI_API_KEY，自动适配 base_url，推荐国内用户）
@@ -140,6 +143,14 @@ jobs:
           # DeepSeek
           DEEPSEEK_API_KEY: ${{ secrets.DEEPSEEK_API_KEY }}
           DEEPSEEK_API_KEYS: ${{ secrets.DEEPSEEK_API_KEYS }}
+
+          # 备用免费渠道入口（可选）：填入对应 Secret 后，在 LITELLM_FALLBACK_MODELS 追加模型 ID 即可启用
+          # NVIDIA Build 示例: nvidia_nim/moonshotai/kimi-k3.1-pro（默认 base https://integrate.api.nvidia.com/v1）
+          NVIDIA_NIM_API_KEY: ${{ secrets.NVIDIA_NIM_API_KEY }}
+          NVIDIA_NIM_API_BASE: ${{ vars.NVIDIA_NIM_API_BASE || secrets.NVIDIA_NIM_API_BASE }}
+          # Groq 示例: groq/qwen/qwen3.8-27b（默认 base https://api.groq.com/openai/v1）
+          GROQ_API_KEY: ${{ secrets.GROQ_API_KEY }}
+          GROQ_API_BASE: ${{ vars.GROQ_API_BASE || secrets.GROQ_API_BASE }}
           
           # Anthropic / Claude
           ANTHROPIC_API_KEY: ${{ secrets.ANTHROPIC_API_KEY }}
@@ -549,6 +560,9 @@ jobs:
           echo "  渠道 / YAML:    $([ -n "$LLM_CHANNELS" ] && echo '✅ 渠道模式已配置' || ([ -n "$LITELLM_CONFIG" ] && echo '✅ YAML 已配置' || echo '⚪ 未配置'))"
           echo "  OpenAI / 中转:  $([ -n "$OPENAI_API_KEY" ] || [ -n "$OPENAI_API_KEYS" ] || { [ -n "$LLM_CHANNELS" ] && { [ -n "$LLM_CUSTOM_API_KEY" ] || [ -n "$LLM_CUSTOM_API_KEYS" ]; }; } && echo '✅ 已配置' || echo '⚪ 未配置')"
           echo "  Gemini Key:     $([ -n "$GEMINI_API_KEY" ] || [ -n "$GEMINI_API_KEYS" ] && echo '✅ 已配置' || echo '⚪ 未配置')"
+          echo "  模型三档链:     ${GEMINI_MODEL:-<未设置>} → ${LITELLM_FALLBACK_MODELS:-<未设置>}"
+          echo "  NVIDIA NIM Key: $([ -n "$NVIDIA_NIM_API_KEY" ] && echo '✅ 已配置' || echo '⚪ 未配置（可选）')"
+          echo "  Groq Key:       $([ -n "$GROQ_API_KEY" ] && echo '✅ 已配置' || echo '⚪ 未配置（可选）')"
           echo "  DeepSeek Key:   $([ -n "$DEEPSEEK_API_KEY" ] || [ -n "$DEEPSEEK_API_KEYS" ] && echo '✅ 已配置' || echo '⚪ 未配置')"
           echo "  Anthropic Key:  $([ -n "$ANTHROPIC_API_KEY" ] || [ -n "$ANTHROPIC_API_KEYS" ] && echo '✅ 已配置' || echo '⚪ 未配置')"
           echo "  Modelflare Key: $([ -n "$MODELFLARE_KEY" ] || [ -n "$LLM_MODELFLARE_API_KEY" ] || [ -n "$LLM_MODELFLARE_API_KEYS" ] && echo '✅ 已配置' || echo '⚪ 未配置')"

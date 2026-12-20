@@ -56,7 +56,14 @@ jobs:
           USE_LLM: '1'
           WATCHLIST_CSV: data/watchlist.csv
           GEMINI_API_KEY: ${{ secrets.GEMINI_API_KEY }}
-          GEMINI_MODEL: ${{ vars.GEMINI_MODEL || 'gemini-4-hydrogen' }}
+          # 三档模型链：主 gemini-helium → 备 gemini-3.8-flash → 兜底 gemini-3.5-flash-lite
+          GEMINI_MODEL: gemini-helium
+          GEMINI_MODEL_FALLBACK: gemini-3.8-flash
+          LITELLM_FALLBACK_MODELS: gemini/gemini-3.8-flash,gemini/gemini-3.5-flash-lite
+          # 备用免费渠道入口（可选）：填好 Secret 后在 LITELLM_FALLBACK_MODELS 追加模型 ID
+          # 例：gemini/gemini-3.5-flash-lite,nvidia_nim/moonshotai/kimi-k3.1-pro,groq/qwen/qwen3.8-27b
+          NVIDIA_NIM_API_KEY: ${{ secrets.NVIDIA_NIM_API_KEY }}
+          GROQ_API_KEY: ${{ secrets.GROQ_API_KEY }}
           TELEGRAM_BOT_TOKEN: ${{ secrets.TELEGRAM_BOT_TOKEN }}
           TELEGRAM_CHAT_ID: ${{ secrets.TELEGRAM_CHAT_ID }}
         run: |

@@ -28,8 +28,13 @@ Top10 选股流水线 — 候选池 -> 因子打分 -> (可选)LLM 重排 -> Top
     SHORTLIST_SIZE       可选，默认 24（进入 LLM 重排的数量）
     WATCHLIST_CSV        可选，本地自选股 CSV 路径（列：代码 / code / SECURITY_CODE）
     USE_LLM              可选，0/1，默认 1
-    GEMINI_API_KEY       可选，LLM 重排用
-    GEMINI_MODEL         可选，默认 gemini-4-hydrogen
+    GEMINI_API_KEY       可选，Gemini（LLM 重排）三档主链用
+    GEMINI_MODEL         可选，主模型，默认 gemini-helium
+    GEMINI_MODEL_FALLBACK 可选，第二档，默认 gemini-3.8-flash
+    LITELLM_FALLBACK_MODELS  可选，逗号分隔的追加回退模型（如 gemini/gemini-3.5-flash-lite，
+                         或 nvidia_nim/<模型ID>、groq/<模型ID>）
+    NVIDIA_NIM_API_KEY   可选，NVIDIA Build 渠道（Kimi K3.1 Pro 等）
+    GROQ_API_KEY         可选，Groq 渠道（Qwen3.8-27B 等）
     TELEGRAM_BOT_TOKEN / TELEGRAM_CHAT_ID  可选，直接推送 Top10 摘要
 """
 
@@ -347,9 +352,38 @@ def score_pool(rows: List[Dict[str, Any]], watchlist: Set[str]) -> List[Dict[str
 # LLM 重排（可选，失败自动降级）
 # ---------------------------------------------------------------------------
 
-def llm_rerank(shortlist: List[Dict[str, Any]], top_n: int) -> Optional[List[Dict[str, Any]]]:
-    api_key = os.getenv("GEMINI_API_KEY", "").strip()
-    if not api_key or os.getenv("USE_LLM", "1") == "0":
+DEFAULT_PRIMARY_MODEL = "gemini-helium"
+DEFAULT_FALLBACK_MODEL = "gemini-3.8-flash"
+DEFAULT_LAST_RESORT_MODEL = "gemini-3.5-flash-lite"
+
+
+def model_chain() -> List[str]:
+    """三档模型链：主模型 → 第二档 → LITELLM_FALLBACK_MODELS 追加项（去重、保序）。"""
+    raw: List[str] = [
+        os.getenv("GEMINI_MODEL", DEFAULT_PRIMARY_MODEL).strip(),
+        os.getenv("GEMINI_MODEL_FALLBACK", DEFAULT_FALLBACK_MODEL).strip(),
+    ]
+    raw.extend(os.getenv("LITELLM_FALLBACK_MODELS", "").split(","))
+    raw.append(DEFAULT_LAST_RESORT_MODEL)
+    chain: List[str] = []
+    for name in raw:
+        name = name.strip()
+        if not name:
+            continue
+        if "/" not in name:
+            name = f"gemini/{name}"
+        if name not in chain:
+            chain.append(name)
+    return chain
+
+
+def llm_rerank(
+    shortlist: List[Dict[str, Any]], top_n: int
+) -> Optional[Tuple[List[Dict[str, Any]], str]]:
+    if os.getenv("USE_LLM", "1") == "0":
+        return None
+    chain = model_chain()
+    if not chain:
         return None
     try:
         import litellm  # type: ignore
@@ -357,7 +391,7 @@ def llm_rerank(shortlist: List[Dict[str, Any]], top_n: int) -> Optional[List[Dic
         print("[warn] litellm 未安装，跳过大模型重排", file=sys.stderr)
         return None
 
-    model = os.getenv("GEMINI_MODEL", "gemini-4-hydrogen").strip()
+    gemini_key = os.getenv("GEMINI_API_KEY", "").strip()
     lines = []
     for i, s in enumerate(shortlist, 1):
         lines.append(
@@ -372,17 +406,41 @@ def llm_rerank(shortlist: List[Dict[str, Any]], top_n: int) -> Optional[List[Dic
         "每项含 code、reason(不超过40字)、risk(不超过20字)。不要输出其他文字。\n\n{}"
     ).format(top_n, "\n".join(lines))
 
+    text = ""
+    used_model = ""
+    last_err = ""
+    for model in chain:
+        kwargs: Dict[str, Any] = {}
+        if model.startswith("gemini/"):
+            if not gemini_key:
+                last_err = f"{model}: GEMINI_API_KEY 未设置"
+                continue
+            kwargs["api_key"] = gemini_key
+        try:
+            resp = litellm.completion(
+                model=model,
+                messages=[{"role": "user", "content": prompt}],
+                temperature=0.2,
+                timeout=180,
+                **kwargs,
+            )
+            text = resp.choices[0].message.content or ""
+            used_model = model
+            break
+        except Exception as exc:  # noqa: BLE001
+            last_err = f"{model}: {exc}"
+            print(
+                f"[warn] LLM 重排 {model} 失败，切下一档: {str(exc)[:160]}",
+                file=sys.stderr,
+            )
+            continue
+    if not text:
+        print(f"[warn] LLM 重排全部失败，降级为纯因子排序: {last_err[:200]}", file=sys.stderr)
+        return None
+
     try:
-        resp = litellm.completion(
-            model=f"gemini/{model}" if not model.startswith("gemini/") else model,
-            api_key=api_key,
-            messages=[{"role": "user", "content": prompt}],
-            temperature=0.2,
-            timeout=180,
-        )
-        text = resp.choices[0].message.content or ""
-        text = re.sub(r"^```(?:json)?|```$", "", text.strip(), flags=re.M)
-        picks = json.loads(text)
+        cleaned = re.sub(r"^```(?:json)?|```$", "", text.strip(), flags=re.M)
+        picks = json.loads(cleaned)
         if not isinstance(picks, list) or not picks:
             return None
         by_code = {s["code"]: s for s in shortlist}
@@ -395,9 +453,9 @@ def llm_rerank(shortlist: List[Dict[str, Any]], top_n: int) -> Optional[List[Dic
             item["llm_reason"] = str(p.get("reason", ""))[:60]
             item["llm_risk"] = str(p.get("risk", ""))[:30]
             result.append(item)
-        return result or None
+        return (result, used_model) if result else None
     except Exception as exc:  # noqa: BLE001
-        print(f"[warn] LLM 重排失败，降级为纯因子排序: {exc}", file=sys.stderr)
+        print(f"[warn] LLM 重排结果解析失败，降级为纯因子排序: {exc}", file=sys.stderr)
         return None
 
 
@@ -423,7 +481,7 @@ def render_markdown(picks: List[Dict[str, Any]], meta: Dict[str, Any]) -> str:
         f"# Top10 选股快照 · {ts}",
         "",
         f"- 候选池：{meta['pool_source']}，共 {meta['pool_size']} 只",
-        f"- 打分方式：因子打分" + (" + LLM 重排" if meta.get("llm_used") else "（LLM 未参与）"),
+        f"- 打分方式：因子打分" + (f" + LLM 重排（{meta.get('llm_model') or '未知模型'}）" if meta.get("llm_used") else "（LLM 未参与）"),
         f"- 筛选问句：{meta['pool_query']}",
         "",
         "| 排名 | 代码 | 名称 | 得分 | 涨幅 | 换手 | 量比 | 成交额 | PE | 流通市值 | 理由 |",
@@ -493,11 +551,14 @@ def main() -> int:
         return 3
 
     shortlist = scored[: max(args.shortlist, args.top_n)]
-    picks = llm_rerank(shortlist, args.top_n)
-    llm_used = picks is not None
-    if picks is None:
+    llm_out = llm_rerank(shortlist, args.top_n)
+    llm_used = llm_out is not None
+    llm_model = llm_out[1] if llm_out else ""
+    if llm_out:
+        picks = llm_out[0]
+    else:
         picks = shortlist[: args.top_n]
-    print(f"[4/4] 输出 Top{len(picks)}" + ("（LLM 重排）" if llm_used else "（纯因子）"))
+    print(f"[4/4] 输出 Top{len(picks)}" + (f"（LLM 重排: {llm_model}）" if llm_used else "（纯因子）"))
 
     now = datetime.now().strftime("%Y-%m-%d %H:%M:%S")
     meta = {
@@ -506,6 +567,7 @@ def main() -> int:
         "pool_size": len(scored),
         "pool_query": args.pool_query,
         "llm_used": llm_used,
+        "llm_model": llm_model,
         "weights": FACTOR_WEIGHTS,
     }
     out_dir = Path(args.output_dir)
