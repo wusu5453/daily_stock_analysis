@@ -1,0 +1,51 @@
+{
+  "updated_at": "2026-12-20 21:02",
+  "benchmark": "sh000852",
+  "n_dates": 1,
+  "n_obs": 0,
+  "summary": {
+    "horizons": {
+      "d1": {
+        "label": "T+1",
+        "n": 0,
+        "mean": null,
+        "median": null,
+        "win_rate": null,
+        "bench_mean": null,
+        "excess_mean": null,
+        "excess_win_rate": null,
+        "best": null,
+        "worst": null
+      },
+      "d5": {
+        "label": "T+5",
+        "n": 0,
+        "mean": null,
+        "median": null,
+        "win_rate": null,
+        "bench_mean": null,
+        "excess_mean": null,
+        "excess_win_rate": null,
+        "best": null,
+        "worst": null
+      },
+      "d10": {
+        "label": "T+10",
+        "n": 0,
+        "mean": null,
+        "median": null,
+        "win_rate": null,
+        "bench_mean": null,
+        "excess_mean": null,
+        "excess_win_rate": null,
+        "best": null,
+        "worst": null
+      }
+    },
+    "groups": {},
+    "by_rank": {}
+  },
+  "history_dates": [
+    "2026-12-20"
+  ]
+}

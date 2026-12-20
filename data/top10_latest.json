@@ -1,10 +1,11 @@
 {
   "meta": {
-    "generated_at": "2026-12-20 08:10:13",
+    "generated_at": "2026-12-20 13:02:24",
     "pool_source": "dataList",
     "pool_size": 51,
     "pool_query": "今日涨幅大于2%小于6%，换手率大于3%小于15%，成交额大于2亿，非ST，非北交所，总市值大于50亿小于1000亿的A股",
     "llm_used": false,
+    "llm_model": "",
     "weights": {
       "momentum": 0.25,
       "activity": 0.2,
