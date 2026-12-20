@@ -1,0 +1,79 @@
+name: 选股雷达 · 洗盘/概念/突破三路扫描
+
+on:
+  # 每个工作日北京时间 17:00（UTC 09:00）
+  schedule:
+    - cron: '0 9 * * 1-5'
+  workflow_dispatch:
+    inputs:
+      date:
+        description: '交易日 YYYY-MM-DD（留空自动取最近已发布通达信盘后包的交易日）'
+        required: false
+        default: ''
+
+permissions:
+  contents: write
+
+concurrency:
+  group: national-pick-breakout
+  cancel-in-progress: false
+
+jobs:
+  scan:
+    runs-on: ubuntu-latest
+    timeout-minutes: 45
+    env:
+      TZ: Asia/Shanghai
+      NATIONAL_DATA_DIR: ${{ github.workspace }}/data/national
+    steps:
+      - name: 检出代码
+        uses: actions/checkout@v5
+
+      - name: 设置 Python
+        uses: actions/setup-python@v6
+        with:
+          python-version: '3.11'
+          cache: 'pip'
+
+      - name: 安装依赖
+        run: |
+          pip install --upgrade pip -q
+          pip install -q requests akshare pandas numpy
+
+      - name: 确定交易日
+        id: day
+        run: |
+          D="${{ inputs.date }}"
+          if [ -z "$D" ]; then
+            D=$(python scripts/national/resolve_date.py)
+          fi
+          echo "TRADE_DATE=$D" >> "$GITHUB_OUTPUT"
+          echo "交易日: $D"
+
+      - name: 三路选股扫描（单路失败不阻塞其余）
+        run: |
+          D="${{ steps.day.outputs.TRADE_DATE }}"
+          mkdir -p data/national/build
+          python scripts/national/screen.py --date "$D" --mcap-min 30 --mcap-max 800 --allow-theme --limit-tech 150 --top 20 --out "data/national/build/screen_free_$D.json" || echo "[WARN] screen.py 失败"
+          python scripts/national/screen_concept.py --date "$D" --mcap-min 30 --mcap-max 800 --allow-theme --limit-tech 150 --top 30 --out "data/national/build/screen_concept_free_$D.json" || echo "[WARN] screen_concept.py 失败"
+          python scripts/national/screen_breakout.py --date "$D" --limit-kline 320 --top 15 --out "data/national/build/breakout_$D.json" || echo "[WARN] screen_breakout.py 失败"
+          ls -la data/national/build
+
+      - name: 组装 pick / breakout 快照
+        run: |
+          D="${{ steps.day.outputs.TRADE_DATE }}"
+          python scripts/national/build_pick.py --date "$D" --build-dir data/national/build --out-dir data/national
+
+      - name: 校验产物
+        run: python scripts/national/verify_data.py data/national pick-data.json breakout-data.json
+
+      - name: 提交数据
+        run: |
+          git config user.name "github-actions[bot]"
+          git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+          for f in pick-data.json breakout-data.json; do
+            if [ -f "data/national/$f" ]; then git add -f "data/national/$f"; fi
+          done
+          if git diff --cached --quiet; then echo "no data change"; exit 0; fi
+          git commit -m "data: pick/breakout $(TZ=Asia/Shanghai date +%F)"
+          git push
