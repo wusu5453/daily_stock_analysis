@@ -1,0 +1,291 @@
+{
+  "meta": {
+    "generated_at": "2026-12-20 08:10:13",
+    "pool_source": "dataList",
+    "pool_size": 51,
+    "pool_query": "今日涨幅大于2%小于6%，换手率大于3%小于15%，成交额大于2亿，非ST，非北交所，总市值大于50亿小于1000亿的A股",
+    "llm_used": false,
+    "weights": {
+      "momentum": 0.25,
+      "activity": 0.2,
+      "volume": 0.15,
+      "liquidity": 0.1,
+      "valuation": 0.2,
+      "size": 0.1
+    }
+  },
+  "picks": [
+    {
+      "code": "002432",
+      "name": "九安医疗",
+      "market": "SZ",
+      "price": 63.5,
+      "chg": 4.96,
+      "turnover": 13.83,
+      "volume_ratio": 1.44,
+      "amount": 4011000000.0,
+      "pe": 4.27,
+      "pb": 1.1627,
+      "float_mv": 29568000000.0,
+      "is_st": false,
+      "factor_scores": {
+        "momentum": 90.2,
+        "activity": 100.0,
+        "volume": 100.0,
+        "liquidity": 100.0,
+        "valuation": 98.0,
+        "size": 100.0
+      },
+      "base_score": 100.15,
+      "penalty": 0.0,
+      "score": 100.15,
+      "risk_notes": [
+        "自选股加分"
+      ]
+    },
+    {
+      "code": "600171",
+      "name": "上海贝岭",
+      "market": "SH",
+      "price": 25.01,
+      "chg": 5.93,
+      "turnover": 14.09,
+      "volume_ratio": 1.46,
+      "amount": 2341000000.0,
+      "pe": 71.95,
+      "pb": 3.8338,
+      "float_mv": 17730000000.0,
+      "is_st": false,
+      "factor_scores": {
+        "momentum": 98.6,
+        "activity": 100.0,
+        "volume": 100.0,
+        "liquidity": 98.0,
+        "valuation": 44.5,
+        "size": 94.0
+      },
+      "base_score": 90.76,
+      "penalty": 0.0,
+      "score": 90.76,
+      "risk_notes": [
+        "自选股加分"
+      ]
+    },
+    {
+      "code": "300456",
+      "name": "赛微电子",
+      "market": "SZ",
+      "price": 26.48,
+      "chg": 2.48,
+      "turnover": 9.96,
+      "volume_ratio": 1.86,
+      "amount": 1586000000.0,
+      "pe": 7.86,
+      "pb": 2.5013,
+      "float_mv": 15822999999.999998,
+      "is_st": false,
+      "factor_scores": {
+        "momentum": 45.4,
+        "activity": 100.0,
+        "volume": 100.0,
+        "liquidity": 92.0,
+        "valuation": 81.1,
+        "size": 90.0
+      },
+      "base_score": 83.76,
+      "penalty": 0.0,
+      "score": 83.76,
+      "risk_notes": [
+        "自选股加分"
+      ]
+    },
+    {
+      "code": "000815",
+      "name": "美利云",
+      "market": "SZ",
+      "price": 14.45,
+      "chg": 4.86,
+      "turnover": 9.79,
+      "volume_ratio": 2.23,
+      "amount": 965000000.0,
+      "pe": 145.09,
+      "pb": 6.9934,
+      "float_mv": 10047000000.0,
+      "is_st": false,
+      "factor_scores": {
+        "momentum": 86.0,
+        "activity": 100.0,
+        "volume": 100.0,
+        "liquidity": 86.0,
+        "valuation": 17.8,
+        "size": 78.0
+      },
+      "base_score": 79.45,
+      "penalty": 0.0,
+      "score": 79.45,
+      "risk_notes": [
+        "自选股加分"
+      ]
+    },
+    {
+      "code": "000533",
+      "name": "顺钠股份",
+      "market": "SZ",
+      "price": 10.1,
+      "chg": 4.77,
+      "turnover": 14.22,
+      "volume_ratio": 1.34,
+      "amount": 965000000.0,
+      "pe": 59.28,
+      "pb": 6.5993,
+      "float_mv": 6918000000.000001,
+      "is_st": false,
+      "factor_scores": {
+        "momentum": 83.2,
+        "activity": 100.0,
+        "volume": 100.0,
+        "liquidity": 88.0,
+        "valuation": 35.5,
+        "size": 44.0
+      },
+      "base_score": 79.09,
+      "penalty": 0.0,
+      "score": 79.09,
+      "risk_notes": [
+        "自选股加分"
+      ]
+    },
+    {
+      "code": "601330",
+      "name": "绿色动力",
+      "market": "SH",
+      "price": 8.54,
+      "chg": 4.02,
+      "turnover": 3.32,
+      "volume_ratio": 2.7,
+      "amount": 280000000.0,
+      "pe": 12.52,
+      "pb": 1.4616,
+      "float_mv": 8447000000.0,
+      "is_st": false,
+      "factor_scores": {
+        "momentum": 77.6,
+        "activity": 100.0,
+        "volume": 92.0,
+        "liquidity": 12.0,
+        "valuation": 90.6,
+        "size": 62.0
+      },
+      "base_score": 78.72,
+      "penalty": 0.0,
+      "score": 78.72,
+      "risk_notes": []
+    },
+    {
+      "code": "601086",
+      "name": "国芳集团",
+      "market": "SH",
+      "price": 10.92,
+      "chg": 4.9,
+      "turnover": 10.77,
+      "volume_ratio": 0.98,
+      "amount": 779000000.0,
+      "pe": 59.89,
+      "pb": 4.5076,
+      "float_mv": 7273000000.0,
+      "is_st": false,
+      "factor_scores": {
+        "momentum": 88.8,
+        "activity": 100.0,
+        "volume": 99.0,
+        "liquidity": 74.0,
+        "valuation": 43.0,
+        "size": 50.0
+      },
+      "base_score": 78.05,
+      "penalty": 0.0,
+      "score": 78.05,
+      "risk_notes": []
+    },
+    {
+      "code": "002174",
+      "name": "游族网络",
+      "market": "SZ",
+      "price": 9.74,
+      "chg": 3.4,
+      "turnover": 4.11,
+      "volume_ratio": 1.44,
+      "amount": 399000000.0,
+      "pe": 50.41,
+      "pb": 2.1109,
+      "float_mv": 9538000000.0,
+      "is_st": false,
+      "factor_scores": {
+        "momentum": 67.8,
+        "activity": 100.0,
+        "volume": 100.0,
+        "liquidity": 36.0,
+        "valuation": 72.4,
+        "size": 74.0
+      },
+      "base_score": 77.43,
+      "penalty": 0.0,
+      "score": 77.43,
+      "risk_notes": []
+    },
+    {
+      "code": "603399",
+      "name": "永杉锂业",
+      "market": "SH",
+      "price": 10.98,
+      "chg": 3.98,
+      "turnover": 14.76,
+      "volume_ratio": 2.19,
+      "amount": 822000000.0000001,
+      "pe": 91.23,
+      "pb": 3.6602,
+      "float_mv": 5625000000.0,
+      "is_st": false,
+      "factor_scores": {
+        "momentum": 76.2,
+        "activity": 100.0,
+        "volume": 100.0,
+        "liquidity": 78.0,
+        "valuation": 44.6,
+        "size": 36.0
+      },
+      "base_score": 77.37,
+      "penalty": 0.0,
+      "score": 77.37,
+      "risk_notes": [
+        "自选股加分"
+      ]
+    },
+    {
+      "code": "002889",
+      "name": "东方嘉盛",
+      "market": "SZ",
+      "price": 14.69,
+      "chg": 4.56,
+      "turnover": 12.19,
+      "volume_ratio": 1.26,
+      "amount": 446000000.0,
+      "pe": 32.76,
+      "pb": 2.1436,
+      "float_mv": 3690999999.9999995,
+      "is_st": false,
+      "factor_scores": {
+        "momentum": 79.0,
+        "activity": 100.0,
+        "volume": 100.0,
+        "liquidity": 46.0,
+        "valuation": 83.2,
+        "size": 6.0
+      },
+      "base_score": 76.59,
+      "penalty": 0.0,
+      "score": 76.59,
+      "risk_notes": []
+    }
+  ]
+}
