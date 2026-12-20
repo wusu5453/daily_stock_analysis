@@ -33,6 +33,10 @@ HOLDINGS = {
     "002154": "报喜鸟", "000498": "山东路桥", "000892": "ST欢瑞"
 }
 
+def log(*a):
+    print(*a, flush=True)
+
+
 def recent_trade_days(n=5):
     """取最近 n 个交易日（倒序，最新在前）。当天盘后数据未出时以昨天为截止。"""
     now = datetime.datetime.now()
@@ -59,10 +63,6 @@ def recent_trade_days(n=5):
 
 
 DATES = recent_trade_days(5)
-
-
-def log(*a):
-    print(*a, flush=True)
 
 
 def to_yi(v):
