@@ -1,0 +1,106 @@
+name: 盘中十佳 · 14:30 实时快照
+
+on:
+  # 工作日北京时间 14:30（UTC 06:30）：尾盘前固定时点快照，纯规则、不调 LLM
+  schedule:
+    - cron: '30 6 * * 1-5'
+  workflow_dispatch:
+    inputs:
+      force:
+        description: '非交易日/未开盘也强制生成（测试用，数据可能是上一交易日收盘）'
+        required: false
+        default: false
+        type: boolean
+      no_em:
+        description: '跳过东财行业/主力净流入富化（只用腾讯口径）'
+        required: false
+        default: false
+        type: boolean
+
+permissions:
+  contents: write
+
+concurrency:
+  group: intraday-top10
+  cancel-in-progress: false
+
+jobs:
+  intraday:
+    runs-on: ubuntu-latest
+    timeout-minutes: 15
+    env:
+      TZ: Asia/Shanghai
+    steps:
+      - name: 检出代码
+        uses: actions/checkout@v5
+
+      - name: 设置 Python
+        uses: actions/setup-python@v6
+        with:
+          python-version: '3.11'
+          cache: 'pip'
+
+      - name: 安装依赖
+        run: |
+          pip install --upgrade pip -q
+          pip install -q requests pandas numpy
+
+      - name: 生成盘中十佳快照
+        run: |
+          ARGS="--out-dir data/intraday --top-n 10 --kline-limit 80"
+          if [ "${{ inputs.force }}" = "true" ]; then ARGS="$ARGS --force"; fi
+          if [ "${{ inputs.no_em }}" = "true" ]; then ARGS="$ARGS --no-em"; fi
+          python scripts/national/intraday_pick.py $ARGS
+
+      - name: 展示结果
+        run: |
+          if [ -f data/intraday/intraday_latest.md ]; then
+            cat data/intraday/intraday_latest.md
+          else
+            echo "[SKIP] 无盘中快照（非交易日或行情未开盘）"
+          fi
+
+      - name: 校验产物
+        run: |
+          if [ -f data/intraday/intraday_latest.json ]; then
+            python scripts/national/verify_data.py data/intraday intraday_latest.json
+            test -s data/intraday/intraday_history.jsonl
+          else
+            echo "[SKIP] 无盘中快照，跳过校验"
+          fi
+
+      - name: 上传产物
+        uses: actions/upload-artifact@v4
+        with:
+          name: intraday-top10-${{ github.run_number }}
+          path: |
+            data/intraday/intraday_latest.json
+            data/intraday/intraday_latest.md
+            data/intraday/intraday_history.jsonl
+          retention-days: 30
+          if-no-files-found: ignore
+
+      - name: 提交快照与历史
+        run: |
+          set -e
+          git config user.name "github-actions[bot]"
+          git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+          for f in intraday_latest.json intraday_latest.md intraday_history.jsonl; do
+            if [ -f "data/intraday/$f" ]; then git add -f "data/intraday/$f"; fi
+          done
+          if git diff --cached --quiet; then
+            echo "no data change"
+            exit 0
+          fi
+          git commit -m "data: intraday top10 $(TZ=Asia/Shanghai date +%F) $(TZ=Asia/Shanghai date +%H%M)"
+          for i in 1 2 3; do
+            if ! git pull --rebase --autostash origin main; then
+              git rebase --abort || true
+            fi
+            if git push origin HEAD:main; then
+              echo "已推送"
+              break
+            fi
+            echo "推送失败，第 $i 次重试..."
+            sleep 4
+          done
