@@ -3,9 +3,9 @@
  "source": "a-stock-data breakout scanner (tdx + tencent qfq kline)",
  "scan": {
   "universe": 4421,
-  "hardPass": 83,
-  "klineChecked": 83,
-  "hitCount": 0
+  "hardPass": 378,
+  "klineChecked": 320,
+  "hitCount": 1
  },
  "rules": {
   "box": "近60根(不含最近3根)振幅≤25.0%，收盘站上箱体上沿×0.98",
@@ -14,6 +14,34 @@
   "mcap": "30-800亿",
   "theme": "保留航天/机器人概念"
  },
- "note": "数据日2026-12-18。底部横盘+放量+位置筛选，命中0只；评分为规则信号，非买入依据。",
- "breakouts": []
+ "note": "数据日2026-12-18。底部横盘+放量+位置筛选，命中1只；评分为规则信号，非买入依据。",
+ "breakouts": [
+  {
+   "code": "603035",
+   "name": "常熟汽饰",
+   "close": 9.67,
+   "mcap": 35.43,
+   "pe": 19.06,
+   "turn": 2.19,
+   "change": 3.76,
+   "volRatio": 6.71,
+   "burst": 2.62,
+   "box": 23.0,
+   "pos": 0.329,
+   "pattern": "倍量",
+   "breakoutPct": -9.95,
+   "maSpread": 2.08,
+   "score": 5,
+   "tags": [
+    "底部横盘",
+    "倍量",
+    "放量收阳",
+    "均线粘合"
+   ],
+   "holderChg": 2.17,
+   "holderDate": "2026-09-30",
+   "pros": "60日箱体振幅23.00%，120日位置0.329；近3日最大量/前20日均量=2.62倍（倍量），放量日收阳；均线粘合2.08%。",
+   "cons": "收盘距箱体上沿仍差9.95%，未真正突破；仍需量能确认。"
+  }
+ ]
 }

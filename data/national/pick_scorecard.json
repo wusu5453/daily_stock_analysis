@@ -1,0 +1,147 @@
+{
+ "updatedAt": "2026-12-21 13:22",
+ "benchmark": "sh000852",
+ "note": "数据日 asOf 收盘后出票 → 次日开盘价入场，T+1/T+5/T+10 收盘结算；超额 = 个股收益 − 中证1000 同窗口收益；未计成本滑点。",
+ "pick": {
+  "nDates": 1,
+  "nObs": 0,
+  "pendingDates": 1,
+  "horizons": {
+   "d1": {
+    "label": "T+1",
+    "n": 0,
+    "mean": null,
+    "win_rate": null,
+    "bench_mean": null,
+    "excess_mean": null,
+    "excess_win_rate": null
+   },
+   "d5": {
+    "label": "T+5",
+    "n": 0,
+    "mean": null,
+    "win_rate": null,
+    "bench_mean": null,
+    "excess_mean": null,
+    "excess_win_rate": null
+   },
+   "d10": {
+    "label": "T+10",
+    "n": 0,
+    "mean": null,
+    "win_rate": null,
+    "bench_mean": null,
+    "excess_mean": null,
+    "excess_win_rate": null
+   }
+  },
+  "days": [
+   {
+    "asOf": "2026-12-18",
+    "n": 6,
+    "evaluated": 0,
+    "horizons": {
+     "d1": {
+      "label": "T+1",
+      "n": 0,
+      "mean": null,
+      "win_rate": null,
+      "bench_mean": null,
+      "excess_mean": null,
+      "excess_win_rate": null
+     },
+     "d5": {
+      "label": "T+5",
+      "n": 0,
+      "mean": null,
+      "win_rate": null,
+      "bench_mean": null,
+      "excess_mean": null,
+      "excess_win_rate": null
+     },
+     "d10": {
+      "label": "T+10",
+      "n": 0,
+      "mean": null,
+      "win_rate": null,
+      "bench_mean": null,
+      "excess_mean": null,
+      "excess_win_rate": null
+     }
+    }
+   }
+  ],
+  "label": "选股雷达·精选"
+ },
+ "breakout": {
+  "nDates": 1,
+  "nObs": 0,
+  "pendingDates": 1,
+  "horizons": {
+   "d1": {
+    "label": "T+1",
+    "n": 0,
+    "mean": null,
+    "win_rate": null,
+    "bench_mean": null,
+    "excess_mean": null,
+    "excess_win_rate": null
+   },
+   "d5": {
+    "label": "T+5",
+    "n": 0,
+    "mean": null,
+    "win_rate": null,
+    "bench_mean": null,
+    "excess_mean": null,
+    "excess_win_rate": null
+   },
+   "d10": {
+    "label": "T+10",
+    "n": 0,
+    "mean": null,
+    "win_rate": null,
+    "bench_mean": null,
+    "excess_mean": null,
+    "excess_win_rate": null
+   }
+  },
+  "days": [
+   {
+    "asOf": "2026-12-18",
+    "n": 1,
+    "evaluated": 0,
+    "horizons": {
+     "d1": {
+      "label": "T+1",
+      "n": 0,
+      "mean": null,
+      "win_rate": null,
+      "bench_mean": null,
+      "excess_mean": null,
+      "excess_win_rate": null
+     },
+     "d5": {
+      "label": "T+5",
+      "n": 0,
+      "mean": null,
+      "win_rate": null,
+      "bench_mean": null,
+      "excess_mean": null,
+      "excess_win_rate": null
+     },
+     "d10": {
+      "label": "T+10",
+      "n": 0,
+      "mean": null,
+      "win_rate": null,
+      "bench_mean": null,
+      "excess_mean": null,
+      "excess_win_rate": null
+     }
+    }
+   }
+  ],
+  "label": "底部横盘突破"
+ }
+}
