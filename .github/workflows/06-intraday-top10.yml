@@ -1,9 +1,11 @@
-name: 盘中十佳 · 14:30 实时快照
+name: 盘中十佳 · 12:00 午间快照 + 15:10 记分卡回填
 
 on:
-  # 工作日北京时间 14:30（UTC 06:30）：尾盘前固定时点快照，纯规则、不调 LLM
+  # 工作日北京时间 12:00（UTC 04:00）：午间休市固定时点快照，纯规则、不调 LLM
+  # 工作日北京时间 15:10（UTC 07:10）：收盘后只回填记分卡（当日收盘 / 次日开盘 / 次日收盘 / 超额）
   schedule:
-    - cron: '30 6 * * 1-5'
+    - cron: '0 4 * * 1-5'
+    - cron: '10 7 * * 1-5'
   workflow_dispatch:
     inputs:
       force:
@@ -13,6 +15,11 @@ on:
         type: boolean
       no_em:
         description: '跳过东财行业/主力净流入富化（只用腾讯口径）'
+        required: false
+        default: false
+        type: boolean
+      score_only:
+        description: '只回填记分卡，不重新生成十佳快照（测试用）'
         required: false
         default: false
         type: boolean
@@ -45,7 +52,8 @@ jobs:
           pip install --upgrade pip -q
           pip install -q requests pandas numpy
 
-      - name: 生成盘中十佳快照
+      - name: 生成盘中十佳快照（12:00 定时 / 手动且非 score_only）
+        if: (github.event_name != 'schedule' || github.event.schedule == '0 4 * * 1-5') && github.event.inputs.score_only != 'true'
         run: |
           ARGS="--out-dir data/intraday --top-n 10 --kline-limit 80"
           if [ "${{ inputs.force }}" = "true" ]; then ARGS="$ARGS --force"; fi
@@ -60,14 +68,19 @@ jobs:
             echo "[SKIP] 无盘中快照（非交易日或行情未开盘）"
           fi
 
+      - name: 回填记分卡（当日收盘 / 次日开盘 / 次日收盘 / 相对中证1000超额）
+        run: |
+          python scripts/national/intraday_scorecard.py --dir data/intraday
+
       - name: 校验产物
         run: |
           if [ -f data/intraday/intraday_latest.json ]; then
             python scripts/national/verify_data.py data/intraday intraday_latest.json
             test -s data/intraday/intraday_history.jsonl
           else
-            echo "[SKIP] 无盘中快照，跳过校验"
+            echo "[SKIP] 无盘中快照，跳过 latest 校验"
           fi
+          python scripts/national/verify_data.py data/intraday intraday_scorecard.json?
 
       - name: 上传产物
         uses: actions/upload-artifact@v4
@@ -77,22 +90,28 @@ jobs:
             data/intraday/intraday_latest.json
             data/intraday/intraday_latest.md
             data/intraday/intraday_history.jsonl
+            data/intraday/intraday_scorecard.json
           retention-days: 30
           if-no-files-found: ignore
 
-      - name: 提交快照与历史
+      - name: 提交快照与记分卡
         run: |
           set -e
           git config user.name "github-actions[bot]"
           git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
-          for f in intraday_latest.json intraday_latest.md intraday_history.jsonl; do
+          for f in intraday_latest.json intraday_latest.md intraday_history.jsonl intraday_scorecard.json; do
             if [ -f "data/intraday/$f" ]; then git add -f "data/intraday/$f"; fi
           done
           if git diff --cached --quiet; then
             echo "no data change"
             exit 0
           fi
-          git commit -m "data: intraday top10 $(TZ=Asia/Shanghai date +%F) $(TZ=Asia/Shanghai date +%H%M)"
+          STAMP="$(TZ=Asia/Shanghai date +%F) $(TZ=Asia/Shanghai date +%H%M)"
+          MSG="data: intraday top10 ${STAMP}"
+          if ! git diff --cached --name-only | grep -q "intraday_latest.json"; then
+            MSG="data: intraday scorecard ${STAMP}"
+          fi
+          git commit -m "$MSG"
           for i in 1 2 3; do
             if ! git pull --rebase --autostash origin main; then
               git rebase --abort || true
