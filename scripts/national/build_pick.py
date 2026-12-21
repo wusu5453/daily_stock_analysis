@@ -21,12 +21,35 @@ from __future__ import annotations
 
 import argparse
 import json
+import os
 import sys
+from datetime import datetime, timedelta, timezone
 from pathlib import Path
 
 HERE = Path(__file__).resolve().parent
 sys.path.insert(0, str(HERE))
 import screen as scr  # noqa: E402
+
+CST = timezone(timedelta(hours=8))
+
+
+def _append_history(path: Path, rec: dict) -> None:
+    """按 asOf 追加/覆盖一条历史记录（供 pick_scorecard.py 做前向回填）。"""
+    rows = []
+    if path.exists():
+        for line in path.read_text(encoding="utf-8").splitlines():
+            line = line.strip()
+            if not line:
+                continue
+            try:
+                rows.append(json.loads(line))
+            except json.JSONDecodeError:
+                continue
+    rows = [r for r in rows if isinstance(r, dict) and r.get("asOf") != rec["asOf"]]
+    rows.append(rec)
+    rows.sort(key=lambda r: r.get("asOf", ""))
+    path.parent.mkdir(parents=True, exist_ok=True)
+    path.write_text("".join(json.dumps(r, ensure_ascii=False) + "\n" for r in rows), encoding="utf-8")
 
 CLASSIC = [
     ("603868", "飞科电器", "洗盘四要素最齐全"),
@@ -394,6 +417,17 @@ def main() -> None:
         print(f"[OK] pick-data.json asOf={args.date} picks={len(picks)} cands={len(cands)}")
         for p in picks:
             print(f"   [{p['group']}] {p['code']} {p['name']} {p['tag']}")
+        _append_history(od / "pick_history.jsonl", {
+            "asOf": args.date,
+            "recordedAt": datetime.now(CST).strftime("%Y-%m-%d %H:%M:%S"),
+            "trigger": os.getenv("GITHUB_EVENT_NAME", "manual"),
+            "codes": [str(p.get("code", "")).zfill(6) for p in picks],
+            "names": [str(p.get("name", "")) for p in picks],
+            "tags": [p.get("tag", "") for p in picks],
+            "scores": {str(p.get("code", "")).zfill(6): p.get("score") for p in picks},
+            "candidatesCount": len(cands),
+            "evals": {},
+        })
 
     if bo is None:
         print("[WARN] breakout 输出缺失，跳过 breakout-data.json", file=sys.stderr)
@@ -401,6 +435,18 @@ def main() -> None:
         bp = build_breakouts(bo, args.date)
         (od / "breakout-data.json").write_text(json.dumps(bp, ensure_ascii=False, indent=1), encoding="utf-8")
         print(f"[OK] breakout-data.json asOf={args.date} hits={len(bp['breakouts'])}")
+        bos = bp["breakouts"]
+        _append_history(od / "breakout_history.jsonl", {
+            "asOf": args.date,
+            "recordedAt": datetime.now(CST).strftime("%Y-%m-%d %H:%M:%S"),
+            "trigger": os.getenv("GITHUB_EVENT_NAME", "manual"),
+            "codes": [str(p.get("code", "")).zfill(6) for p in bos],
+            "names": [str(p.get("name", "")) for p in bos],
+            "tags": [",".join(p.get("tags") or []) for p in bos],
+            "scores": {str(p.get("code", "")).zfill(6): p.get("score") for p in bos},
+            "hitCount": len(bos),
+            "evals": {},
+        })
 
 
 if __name__ == "__main__":

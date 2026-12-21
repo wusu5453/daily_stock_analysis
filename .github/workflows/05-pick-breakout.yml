@@ -67,11 +67,14 @@ jobs:
       - name: 校验产物
         run: python scripts/national/verify_data.py data/national pick-data.json breakout-data.json
 
+      - name: 回填选股雷达前向记分卡
+        run: python scripts/national/pick_scorecard.py --dir data/national || echo "[WARN] pick_scorecard 失败，保留上一次结果"
+
       - name: 提交数据
         run: |
           git config user.name "github-actions[bot]"
           git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
-          for f in pick-data.json breakout-data.json; do
+          for f in pick-data.json breakout-data.json pick_history.jsonl breakout_history.jsonl pick_scorecard.json; do
             if [ -f "data/national/$f" ]; then git add -f "data/national/$f"; fi
           done
           if git diff --cached --quiet; then echo "no data change"; exit 0; fi
